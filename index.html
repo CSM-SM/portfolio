@@ -70,7 +70,7 @@ section{position:relative}
 .sec-h p{max-width:420px;font-size:15px;line-height:1.65;color:var(--g)}
 .tag{font:700 12px 'JetBrains Mono';letter-spacing:.14em;color:var(--acc);display:block;margin-bottom:12px}
 /* SHELF horizontal */
-.shelfwrap{height:480vh}
+.shelfwrap{height:560vh}
 .shelf-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .shelf-head{padding:0 28px 18px;display:flex;justify-content:space-between;align-items:flex-end}
 .shelf-head h2{font:clamp(36px,5vw,80px)/.9 'Archivo Black';letter-spacing:-.04em}
@@ -156,6 +156,28 @@ section{position:relative}
 .cart{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font:700 13px 'JetBrains Mono';background:rgba(0,0,0,.15);padding:8px 14px;border-radius:30px}
 footer{background:var(--ink);color:#8d8a84;padding:26px 28px;font:12px 'JetBrains Mono';display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .sec-h h2,.shelf-head h2,.cta h2,.idx a h3,.hero h1{font-family:'Archivo Black',Pretendard,sans-serif;font-weight:900;font-synthesis:none}
+
+.chmap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 28px 40px}
+.chc{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+.chc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.12)}
+.chimg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#eee}
+.chimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.chc:hover .chimg img{transform:scale(1.06)}
+.chimg span{position:absolute;left:16px;top:16px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:30px;letter-spacing:.1em}
+.chb{padding:22px 22px 18px;display:flex;flex-direction:column;flex:1}
+.chen{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.1em}
+.chb h3{font:900 34px/1.1 Pretendard;letter-spacing:-.035em;margin-top:8px}
+.chs{font-size:14.5px;line-height:1.6;color:var(--g);margin-top:10px}
+.chb small{font-size:11px;color:#9a968e;margin-top:8px}
+.chb ul{list-style:none;margin-top:18px;border-top:1.5px solid var(--ink)}
+.chb li a{display:grid;grid-template-columns:40px 1fr 18px;gap:8px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer;font-weight:700;font-size:15px;transition:color .2s,padding .2s}
+.chb li a:hover{color:var(--acc);padding-left:6px}.chb li b{font-size:12px;color:var(--acc)}.chb li i{font-style:normal;color:var(--g)}
+.aisle{flex:none;width:clamp(240px,20vw,300px);height:clamp(380px,56vh,470px);background:var(--ink);color:var(--iv);border-radius:6px;padding:26px 22px;display:flex;flex-direction:column;position:relative;z-index:1;box-shadow:16px 24px 40px rgba(0,0,0,.22)}
+.aisle span{font-size:12px;font-weight:700;color:var(--acc);letter-spacing:.14em}
+.aisle h3{font:900 40px/1.05 Pretendard;letter-spacing:-.04em;margin-top:18px}
+.aisle p{font-size:14px;line-height:1.6;color:#bdb8ad;margin-top:14px}
+.aisle small{margin-top:auto;font-size:11px;color:#8d8a84}
+.aisle:after{content:'→';position:absolute;right:22px;bottom:20px;font:28px 'Archivo Black';color:var(--acc)}
+@media(max-width:820px){.chmap{grid-template-columns:1fr}.aisle{scroll-snap-align:center}}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -225,7 +247,7 @@ footer{background:var(--ink);color:#8d8a84;padding:26px 28px;font:12px 'JetBrain
 <body>
 <div class="loader" id="loader"><div class="scan"><div class="bars" id="lbars"></div><p><span>SCANNING PRODUCT</span><b id="lpct">0%</b></p><p><span>CHOI SUNGMIN · PRODUCT PLANNER</span><span>8Y</span></p></div></div>
 <div class="cur" id="cur"></div><div class="cur2" id="cur2"></div>
-<header class="nav"><a class="logo" href="#top" style="text-decoration:none">CSM®</a><nav><a href="#shelf">진열대</a><a href="#process">일하는 방식</a><a href="#cento">컨피규레이터</a><a href="#receipt">경력 영수증</a><a href="#contact">연락</a></nav><a class="pdf" href="choi_sungmin_portfolio_2026.pdf" target="_blank">PDF ↓</a></header>
+<header class="nav"><a class="logo" href="#top" style="text-decoration:none">CSM®</a><nav><a href="#chap1">01 브랜드 굿즈</a><a href="#chap2">02 제품 개발·입점</a><a href="#chap3">03 AI 업무 혁신</a><a href="#receipt">경력</a><a href="#contact">연락</a></nav><a class="pdf" href="choi_sungmin_portfolio_2026.pdf" target="_blank">PDF ↓</a></header>
 
 <section class="hero" id="top">
   <p class="kick">PORTFOLIO 2026 · 최성민 · PRODUCT PLANNER / PM · 8년 차</p>
@@ -239,17 +261,17 @@ footer{background:var(--ink);color:#8d8a84;padding:26px 28px;font:12px 'JetBrain
   <div class="marq"><div id="mq"></div></div>
 </section>
 
+<section id="chapters">
+  <div class="sec-h"><div><span class="tag">PORTFOLIO MAP · 3 CHAPTERS</span><h2>세 가지로<br>정리했습니다</h2></div><p>8개 프로젝트를 역량별 큰 카테고리 3개로 묶었습니다. 카테고리를 고르거나, 아래 진열대에서 제품 상자를 눌러 보세요.</p></div>
+  <div class="chmap" id="chmap"></div>
+</section>
+
 <section class="shelfwrap" id="shelf">
   <div class="shelf-sticky">
-    <div class="shelf-head"><div><span class="tag">THE SHELF · 대표 프로젝트 7</span><h2>진열대에서<br>골라 보세요</h2></div><p class="hint">SCROLL → · CLICK A BOX</p></div>
+    <div class="shelf-head"><div><span class="tag">THE SHELF · 3 AISLES · 8 PROJECTS</span><h2>카테고리별<br>진열대</h2></div><p class="hint">SCROLL → · CLICK A BOX</p></div>
     <div class="plank"></div>
     <div class="track" id="track"></div>
   </div>
-</section>
-
-<section class="idx" id="index">
-  <div class="sec-h" style="padding:60px 0 30px"><div><span class="tag">INDEX</span><h2>전체 목록</h2></div><p>마우스를 올리면 미리보기가 따라옵니다. 누르면 케이스가 열립니다.</p></div>
-  <div id="idxlist"></div>
 </section>
 
 <section class="band rv" id="nums">
@@ -318,56 +340,56 @@ footer{background:var(--ink);color:#8d8a84;padding:26px 28px;font:12px 'JetBrain
 
 <script>
 var P=[
-{id:'genesis',no:'01',co:'오토앤 · 2023',cat:'AUTO / LIFESTYLE',color:'#2a2522',img:'g_wallets',name:'제네시스 BL 굿즈 제안 → 컬렉션 제작',big:'1/4',bigs:'경쟁사 대비 굿즈 수',price:'오토앤 제조',
+{id:'genesis',ch:'1',no:'1.1',co:'오토앤 · 2023',cat:'AUTO / LIFESTYLE',color:'#2a2522',img:'g_wallets',name:'제네시스 BL 굿즈 제안 → 컬렉션 제작',big:'1/4',bigs:'경쟁사 대비 굿즈 수',price:'오토앤 제조',
  title:'제네시스 굿즈는 왜 경쟁사의 1/4일까?',lead:'국내 브랜드 부티크 품목을 전수 비교해 빈 카테고리를 찾고, 3개 축으로 제안해 실제 부티크 상품 제작까지 이어갔습니다.',
  meta:[['기간','2023.04 – 2023.07'],['고객사','제네시스 (현대자동차)'],['역할','시장·경쟁사 분석, 품목 기획, 제안, 제작'],['결과','오토앤 제조 가죽 소품·굿즈 부티크 등록']],
  par:[['PROBLEM',['패션·키즈·펫·아웃도어 카테고리 공백','중가 품목 편중, 콜라보 레퍼런스 부족']],['ACTION',['굿즈 3축: Essential · VIP · Sustainable','소싱 · 신규 디자인 · 콜라보 3방식','G80 실구매자 데이터로 지급품 선정']],['RESULT',['업사이클링 카드 지갑 6컬러 등 제작','VIP 기프트 & G80 지급품 제안 (2023.07)']]],
  widget:'race',
  gal:[['bl_cover','BL 굿즈 제안서 표지','w2 cover'],['bl_journey','고객 하루 여정으로 품목 설계','w2 cover'],['bl_analysis','경쟁사·제네시스 카테고리 분석','w2 cover'],['bl_summary','굿즈 타입 × 실행 방식','w2 cover'],['g_70','가죽 스마트폰 카드 지갑'],['g_72','마그마 에디션 카드 지갑'],['g_92','가죽 명함 지갑'],['g_116','인슐레이트 컵'],['g_59','로고 패턴 담요'],['g_125','G70 에어매트 · 공급'],['g_157','에바솔로 보틀 · 공급'],['g_158','에어백 에코백 · 공급']],
  src:'출처: 제네시스 BL 굿즈 제안 ver1.0(23.04)·2차(23.05)·VIP 기프트 제안(23.07), 제네시스 부티크 상품 고시정보'},
-{id:'restyle',no:'02',co:'오토앤 · 2023',cat:'UPCYCLING',color:'#1f37e0',img:'rs_201',name:'현대 리스타일 업사이클링 키링',big:'80%+',bigs:'폐자재 활용',price:'GOOD DESIGN 2024',
+{id:'restyle',ch:'1',no:'1.3',co:'오토앤 · 2023',cat:'UPCYCLING',color:'#1f37e0',img:'rs_201',name:'현대 리스타일 업사이클링 키링',big:'80%+',bigs:'폐자재 활용',price:'GOOD DESIGN 2024',
  title:'자동차 폐자재가 굿디자인 어워드 컬렉션이 되기까지',lead:'현대자동차 리스타일(Re:Style) 컬렉션의 업사이클링 가죽 키링 4종을 제작했습니다(현대컬렉션 상품 고시정보상 제조사: 오토앤).',
  meta:[['기간','2023'],['고객사','현대자동차 (현대컬렉션)'],['역할','가죽 키링 4종 제작'],['채널','현대컬렉션샵 · 성수 리스타일 전시']],
  par:[['CONTEXT',['폐차 부품·자투리 가죽 등 폐자재 80% 이상 활용 컬렉션','가죽 파우치는 후크·지퍼 외 전부 재활용 소재']],['EXHIBITION',['2023.03.23 – 04.09 · 성수 AP AGAIN','2019년 프로젝트 시작 후 국내 첫 전시','현장 카페에서 키링 등 굿즈 전시·판매']],['RESULT',['굿디자인 어워드 2024 리사이클링 부문 선정 컬렉션','iF 디자인 어워드 2024 수상 마크 표기 컬렉션']]],
  widget:'gauge',
  gal:[['rs_199','가죽 파우치 키링'],['rs_200','가죽 키링'],['rs_201','가죽 필통 키링'],['rs_202','가죽 테슬 키링']],
  src:'출처: 현대자동차 보도자료(2023.03.22), Good Design Award, 현대컬렉션 상품 고시정보'},
-{id:'hcol',no:'03',co:'오토앤 · 2023',cat:'COLLECTION',color:'#0c2d6b',img:'hc_wine_leather',name:'현대컬렉션 \'23 아이템 기획',big:'12',bigs:'품목 Feasibility',price:'SOURCING · NEW DESIGN',
+{id:'hcol',ch:'1',no:'1.2',co:'오토앤 · 2023',cat:'COLLECTION',color:'#0c2d6b',img:'hc_wine_leather',name:'현대컬렉션 \'23 아이템 기획',big:'12',bigs:'품목 Feasibility',price:'SOURCING · NEW DESIGN',
  title:'12개 품목, 만들 수 있는지부터 증명했습니다',lead:'현대컬렉션 2023 시즌 굿즈 후보 12개를 소싱·그래픽 변경·신규 디자인으로 나누고, 품목마다 MOQ·컬러·리드타임·협업 범위를 확인한 Feasibility check 제안서를 만들었습니다.',
  meta:[['기간','2023.06 – 2023.08'],['고객사','현대자동차 (현대컬렉션)'],['역할','품목 소싱, 실현 가능성 검토, 제안서·일정 관리'],['산출물','Feasibility check 제안서 (2023.07.05)']],
  par:[['STRUCTURE',['소싱 4 · 그래픽 변경 6 · 신규 디자인 2','차량용품 · 스테이셔너리 · 썸머굿즈 · 와인용품']],['CHECK',['품목별 MOQ · 컬러 · 샘플/양산 리드타임','익스클루시브·콜라보·로고플레이·패키징 가능 범위','커스텀 범위·패키지·기타 체크리스트']],['RESULT',['6~8월 단계별 일정: 제안 → 피드백 → 샘플링','신규 디자인 와인가방 2종 (아이오닉 가죽 · 리사이클 PET 펠트)']]],
  widget:'hcmatrix',
  gal:[['hc_overview','품목 요약 (소싱·그래픽·신규 디자인)','w2 cover'],['hc_schedule','월별 진행 스케줄','w2 cover'],['hc_wine_leather','신규 디자인 · 가죽 와인가방'],['hc_wine_felt','신규 디자인 · 펠트 와인가방'],['hc_plate','소싱 · 주차번호 알림판'],['hc_ball','그래픽 · 투명 비치볼'],['hc_tube','그래픽 · 튜브 세트'],['hc_bag','그래픽 · 썸머 방수백'],['hc_umbrella','그래픽 · 경량 우산'],['hc_towel','그래픽 · 썸머 타올']],
  src:'출처: 오토앤 \'23 Hyundai Collection Items Feasibility check (2023.07.05). 품목 사진은 소싱·디자인 검토용 후보 이미지'},
-{id:'cento',no:'04',co:'와우플랫폼유니버스 · 2018–2022',cat:'SPORTS GEAR',color:'#17663f',img:'c_ch1',name:'PBA 공식 기어 CENTO 라인업',big:'70+',bigs:'라인업 기획·출시',price:'LIMITED 20',
+{id:'cento',ch:'2',no:'2.1',co:'와우플랫폼유니버스 · 2018–2022',cat:'SPORTS GEAR',color:'#17663f',img:'c_ch1',name:'PBA 공식 기어 CENTO 라인업',big:'70+',bigs:'라인업 기획·출시',price:'LIMITED 20',
  title:'PBA 공식 기어 CENTO, 라인업을 처음부터',lead:'프로선수 자문과 수요조사로 스펙을 정하고, 중국·국내 제조처를 직접 발굴해 큐부터 소모품까지 70여 종을 만들었습니다.',
  meta:[['기간','2018.11 – 2022.06'],['브랜드','CENTO (PBA GEAR Special Edition)'],['역할','상품기획·제품개발 총괄'],['제조','CNC 금속 가공·성형·실리콘 사출 감리']],
  par:[['DEFINE',['프로선수 자문단 FGI로 스펙 정의','입문·중급·한정판 3단계 큐 라인업']],['DESIGN',['20·50자루 한정판, 고유 넘버 각인 금속 워런티 카드','복제 불가 가품방지 정품인증 스티커','큐 가방 대용 큐 박스 패키지']],['RESULT',['라인업 70여 종 기획·출시','줄판 9 · 쵸크 케이스 8 · 그립 6컬러 운영','전국 공식 유통사 체계 구축']]],
  widget:'cfglink',
  gal:[['c_cue1','한정판 큐 A'],['c_cue2','한정판 큐 B'],['c_cue3','중급자용 큐'],['c_box','선골 패키지'],['c_tip','팁 패키지'],['c_joint','조인트 캡'],['c_burn','버니셔'],['c_leather','팁 교정 가죽']],
  src:'출처: CENTO 제품 상세정보(2022) 원본 사진'},
-{id:'oy',no:'05',co:'라이브오랄스 · 2026',cat:'GLOBAL RETAIL',color:'#0f6d73',img:'p_whit',name:'올리브영 US 입점 6 SKU',big:'6',bigs:'SKU 입점',price:'NO AGENCY',
+{id:'oy',ch:'2',no:'2.3',co:'라이브오랄스 · 2026',cat:'GLOBAL RETAIL',color:'#0f6d73',img:'p_whit',name:'올리브영 US 입점 6 SKU',big:'6',bigs:'SKU 입점',price:'NO AGENCY',
  title:'대행사 없이, 미국 수출 실무를 처음부터 끝까지',lead:'치약·치아미백제·칫솔 6개 SKU의 올리브영 US 입점을 규제·라벨·통관·물류까지 직접 마무리했습니다.',
  meta:[['기간','2026.06 – 2026.11'],['채널','올리브영 US'],['역할','입점 요건 대응, MD 협의, 통관·물류 실무'],['결과','2026.11 미국 물류센터 입고']],
  par:[['PROBLEM',['MoCRA·영문 라벨·통관 요건을 처음부터 정리','영문 단상자 신규 생산 시 일정·비용 부담']],['ACTION',['SKU별 24개 항목 서류 체크리스트','FDA 시설등록·제품 리스팅 직접 제출','기존 재고 영문 오버라벨 방식 협의']],['RESULT',['6 SKU 입점, FDA 등록 전건 승인','HS·판매세 코드, DDP 통관 후 입고']]],
  widget:'timeline',
  gal:[['p_whit','치약','cover'],['p_gel','치아미백 젤 키트','cover'],['p_brush','칫솔','cover']],
  src:'제품 이미지: 라이브오랄스 공식몰'},
-{id:'oral',no:'06',co:'라이브오랄스 · 2026',cat:'ORAL CARE',color:'#8f8f93',img:'p_tooth',name:'구강케어 신제품 PM 9개 라인',big:'9',bigs:'동시 운영 라인',price:'200+ 협의',
+{id:'oral',ch:'2',no:'2.2',co:'라이브오랄스 · 2026',cat:'ORAL CARE',color:'#8f8f93',img:'p_tooth',name:'구강케어 신제품 PM 9개 라인',big:'9',bigs:'동시 운영 라인',price:'200+ 협의',
  title:'의약외품부터 공산품까지, 9개 라인을 동시에',lead:'치과병원 연계 구강케어 브랜드에서 제조사 발굴부터 양산 감리, 허가·표시사항까지 신제품을 책임지고 있습니다.',
  meta:[['기간','2026.06 – 현재'],['품목','치아미백제·가글·유산균·전동칫솔 등'],['역할','상품개발 PM'],['협의','제조사 협의 200건+ (5개월)']],
  par:[['QUALITY',['허가증 최우선 기준으로 단상자·표시사항 검수','전동칫솔 불량 판정·AS 기준 수립']],['PROCESS',['제조사 발굴·견적·샘플·양산 감리','패키지 리뉴얼·인쇄 사양·EPR 대응']],['RESULT',['9개 라인 동시 운영','CS 표준 처리 프로세스 운영']]],
  widget:null,
  gal:[['p_tooth','전동칫솔','cover'],['p_gargle','가글','cover'],['p_pro','구강 유산균','cover'],['p_gel','치아미백 젤 키트','cover']],
  src:'제품 이미지: 라이브오랄스 공식몰'},
-{id:'ai',no:'07',co:'라이브오랄스 · 2026',cat:'AI WORKFLOW',color:'#141414',img:'ai_home',name:'AI로 일하는 상품기획',big:'21',bigs:'업무 자동화 구축',price:'THIS SITE',
+{id:'ai',ch:'3',no:'3.1',co:'라이브오랄스 · 2026',cat:'AI WORKFLOW',color:'#141414',img:'ai_home',name:'AI로 일하는 상품기획',big:'21',bigs:'업무 자동화 구축',price:'THIS SITE',
  title:'반복 업무는 시스템에게, 판단은 기획자에게',lead:'입사 3주 차에 AI TF를 발의하고, 외주 없이 사내 업무 자동화와 AI 업무 포털을 직접 만들었습니다. 이 사이트도 직접 만들었습니다.',
  meta:[['기간','2026.07 – 현재'],['역할','AI TF 발의·부팀장'],['도구','Apps Script · Gemini API · Claude'],['범위','마케팅·영업·디자인·개발 전사']],
  par:[['BUILD',['사내 업무 자동화 21건 (전사 48건 중)','사내 AI 업무 포털 77개 기능']],['DATA',['인스타 광고소재 TOP50 매일 자동 수집','AI 검색 노출(GEO) 누적 849건 측정','공구 셀러 367명 시딩 대시보드']],['RESULT',['시장·경쟁 데이터가 매일 자동으로 쌓이는 기획 환경']]],
  widget:'term',
  gal:[['ai_home','사내 AI 업무 포털','w2 cover'],['ai_insta','광고소재 TOP50 수집','w2 cover'],['ai_geo','AI 검색 노출 측정','w2 cover'],['ai_seed','공구 셀러 대시보드','w2 cover']],
  src:'사내 시스템 화면 일부'},
-{id:'more',no:'+',co:'오토앤 · 2022–2024',cat:'MORE',color:'#555',img:'pouch_eva',name:'브랜드 확장 기획 · 출시 전 테스트',big:'+3',bigs:'추가 프로젝트',price:'MORE',shelf:false,
+{id:'more',ch:'1',no:'1.4',co:'오토앤 · 2022–2024',cat:'MORE',color:'#555',img:'pouch_eva',name:'브랜드 확장 기획 · 출시 전 테스트',big:'+3',bigs:'추가 프로젝트',price:'MORE',
  title:'브랜드 확장 기획과 출시 전 사용자 테스트',lead:'제네시스 글로벌 액세서리 디자인, 차량등록증 커버, 골프 라이선스 사업 방향, 그리고 일본 카샴푸 국내 도입 전 사용자 테스트까지.',
  meta:[['2022.08–09','제네시스 글로벌 액세서리 디자인 개발'],['2023.03','차량등록증 커버 방향성 제안'],['2023.05','골프 라이선스 사업 방향성 기획'],['2024.07','SOFT99 카샴푸 사용자 테스트']],
  par:[['DESIGN',['EVA·멀티 레더·경량 파우치 디자인 시안','권역별 응급·도로안전 키트 구성 분석']],['STRATEGY',['친환경 소재 커버로 첫 고객 경험 설계','라이선시·에이전시 구조와 단계별 품목 진입안']],['TEST',['13문항 사용자 설문 설계 (9명 응답)','향 9.0 · 세척력 7.2 (10점) → 희석비·가격 기준 수립']]],
@@ -376,16 +398,23 @@ var P=[
  src:'출처: 제네시스 글로벌 악세서리 디자인 개발(22.08~09), 자동차등록증 커버 방향성 제안 v2.0(23.03), 라이선스 사업(골프) 방향성 기획안(23.05), SOFT99 카샴푸 테스트 설문(24.07)'}
 ];
 var MORE=[{name:'제네시스 글로벌 액세서리 디자인',co:'오토앤 · 2022',img:'pouch_eva',to:'more'},{name:'차량등록증 커버 · 골프 라이선스',co:'오토앤 · 2023',img:'reg_leather',to:'more'},{name:'SOFT99 카샴푸 출시 전 사용자 테스트',co:'오토앤 · 2024',img:'soft_chart',to:'more'}];
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io2.unobserve(e.target)}})},{threshold:.15});
+var CH=[{n:'01',t:'브랜드 굿즈 기획',en:'BRAND GOODS',sub:'고객사(제네시스·현대)의 빈칸을 찾아 제안하고, 직접 만들어 납품했습니다.',co:'오토앤 · 2022–2026',img:'g_wallets',color:'#2a2522'},
+{n:'02',t:'제품 개발 · 입점',en:'PRODUCT & LAUNCH',sub:'자사 브랜드 제품을 공장에서 만들고, 매대와 해외 리테일에 올렸습니다.',co:'와우플랫폼유니버스 · 라이브오랄스',img:'c_ch1',color:'#17663f'},
+{n:'03',t:'AI 업무 혁신',en:'AI WORKFLOW',sub:'반복 업무를 자동화해 기획에 쓰는 시간을 늘렸습니다.',co:'라이브오랄스 · 2026',img:'ai_home',color:'#141414'}];
+P.sort(function(a,b){return a.no<b.no?-1:1});
+function chOf(p){return CH[+p.ch-1]}
 function I(k){return 'img/'+k+'.jpg'}
 function bc(n,h){var s='';for(var i=0;i<n;i++){var w=[1,1,2,3,1,2][Math.floor(Math.random()*6)];s+='<i style="width:'+w+'px;'+(Math.random()<.25?'opacity:0':'')+'"></i>'}return s}
 // loader
 (function(){var b=document.getElementById('lbars');b.innerHTML=bc(90);var p=0,el=document.getElementById('lpct');var t=setInterval(function(){p+=Math.ceil(Math.random()*14);if(p>=100){p=100;clearInterval(t);setTimeout(function(){document.getElementById('loader').classList.add('done');document.body.classList.add('ready')},250)}el.textContent=p+'%'},90)})();
 // marquee
 (function(){var w=['IDEA','FACTORY','SHELF','CENTO','GENESIS','HYUNDAI COLLECTION','HYUNDAI Re:Style','OLIVE YOUNG US','ORAL CARE','AI WORKFLOW'];var s='';for(var r=0;r<4;r++)w.forEach(function(x){s+='<span>'+x+'</span><span>✦</span>'});document.getElementById('mq').innerHTML=s})();
-// shelf boxes
-(function(){var t=document.getElementById('track');t.innerHTML=P.filter(function(p){return p.shelf!==false}).map(function(p){return '<div class="box" data-open="'+p.id+'" data-cur="OPEN"><div class="in" style="background:'+p.color+'"><span class="price">'+p.price+'</span><div class="lbl"><span>NO.'+p.no+'</span><span>'+p.cat+'</span></div><div class="ph"><img src="'+I(p.img)+'" alt="'+p.name+'"></div><div class="nm">'+p.name+'</div><div class="ft"><div><strong>'+p.big+'</strong><small>'+p.bigs+'</small></div><div class="bc">'+bc(26)+'</div></div></div></div>'}).join('')})();
-// index list
-(function(){var l=document.getElementById('idxlist');l.innerHTML=P.filter(function(p){return p.shelf!==false}).map(function(p){return '<a data-open="'+p.id+'" data-peek="'+p.img+'"><b>'+p.no+'</b><h3>'+p.name+'<small>'+p.co+'</small></h3><span>'+p.cat+' ↗</span></a>'}).join('')+MORE.map(function(m,i){return '<a data-open="'+m.to+'" data-peek="'+m.img+'"><b>+'+(i+1)+'</b><h3>'+m.name+'<small>'+m.co+'</small></h3><span>MORE ↗</span></a>'}).join('')})();
+// shelf boxes grouped by chapter (aisle signs)
+(function(){var t=document.getElementById('track');var h='';CH.forEach(function(c,ci){h+='<div class="aisle" data-cur="AISLE"><span class="mono">AISLE '+c.n+'</span><h3>'+c.t+'</h3><p>'+c.sub+'</p><small class="mono">'+c.co+'</small></div>';
+ P.filter(function(p){return +p.ch===ci+1}).forEach(function(p){h+='<div class="box" data-open="'+p.id+'" data-cur="OPEN"><div class="in" style="background:'+p.color+'"><span class="price">'+p.price+'</span><div class="lbl"><span>'+p.no+'</span><span>'+c.en+'</span></div><div class="ph"><img src="'+I(p.img)+'" alt="'+p.name+'"></div><div class="nm">'+p.name+'</div><div class="ft"><div><strong>'+p.big+'</strong><small>'+p.bigs+'</small></div><div class="bc">'+bc(26)+'</div></div></div></div>'})});t.innerHTML=h})();
+// chapter map
+(function(){var m=document.getElementById('chmap');m.innerHTML=CH.map(function(c,ci){var ps=P.filter(function(p){return +p.ch===ci+1});return '<article class="chc rv" id="chap'+(ci+1)+'"><div class="chimg" data-peek="'+c.img+'"><img src="'+I(c.img)+'" alt=""><span class="mono">CHAPTER '+c.n+'</span></div><div class="chb"><p class="mono chen">'+c.en+' · '+ps.length+' PROJECTS</p><h3>'+c.t+'</h3><p class="chs">'+c.sub+'</p><small class="mono">'+c.co+'</small><ul>'+ps.map(function(p){return '<li><a data-open="'+p.id+'" data-peek="'+p.img+'"><b class="mono">'+p.no+'</b><span>'+p.name+'</span><i>↗</i></a></li>'}).join('')+'</ul></div></article>'}).join('');m.querySelectorAll('.rv').forEach(function(x){io2.observe(x)})})();
 // cursor
 var cur=document.getElementById('cur'),cur2=document.getElementById('cur2'),mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
 addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';
@@ -423,7 +452,7 @@ function widget(p){if(p.widget==='race')return '<div class="widget"><h4>국내 �
  if(p.widget==='term')return '<div class="widget"><h4>오늘 아침 자동으로 일어난 일 (예시 로그)</h4><div class="term" id="term"></div></div>';
  if(p.widget==='cfglink')return '<div class="widget"><h4>컬러 컨피규레이터</h4><p style="font-size:15px">메인 화면의 <a href="#cento" data-close style="color:var(--acc);font-weight:800">CENTO 컨피규레이터</a>에서 실제 컬러 라인업을 직접 바꿔 볼 수 있습니다.</p></div>';return ''}
 function openCase(id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
- panel.innerHTML='<div class="close"><span>CASE '+p.no+' · '+p.cat+'</span><button data-close>CLOSE ✕</button></div><div class="cv"><div class="top"><div><span class="tag">'+p.co+'</span><h2>'+p.title+'</h2><p class="lead">'+p.lead+'</p></div><dl class="meta">'+p.meta.map(function(m){return '<div><dt>'+m[0]+'</dt><dd>'+m[1]+'</dd></div>'}).join('')+'</dl></div>'+
+ var c=chOf(p);panel.innerHTML='<div class="close"><span>CHAPTER '+c.n+' '+c.t+'  ›  '+p.no+' '+p.name+'</span><button data-close>CLOSE ✕</button></div><div class="cv"><div class="top"><div><span class="tag">'+p.co+'</span><h2>'+p.title+'</h2><p class="lead">'+p.lead+'</p></div><dl class="meta">'+p.meta.map(function(m){return '<div><dt>'+m[0]+'</dt><dd>'+m[1]+'</dd></div>'}).join('')+'</dl></div>'+
  '<div class="par">'+p.par.map(function(x){return '<div><b>'+x[0]+'</b><ul>'+x[1].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'+widget(p)+
  '<div class="gal">'+p.gal.map(function(g){return '<figure class="'+(g[2]||'')+'"><img src="'+I(g[0])+'" alt="'+g[1]+'"><figcaption>'+g[1]+'</figcaption></figure>'}).join('')+'</div><p class="src">'+p.src+'</p></div>';
  caseEl.classList.add('on');document.body.classList.add('lock');panel.scrollTop=0;
@@ -440,6 +469,8 @@ shelf();
 </script>
 </body>
 </html>
+
+
 
 
 
