@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최성민 · 상품기획 포트폴리오 v3 — PUZZLE MODE</title>
+<meta property="og:title" content="최성민 · Product Planner Portfolio v3 — PUZZLE MODE">
+<meta property="og:description" content="제네시스·현대·올리브영·PBA 퍼즐 4조각을 맞추면 8년의 이력이 열립니다.">
+<meta property="og:image" content="assets/desk.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#141414;--iv:#F2EEE5;--acc:#E2531E;--g:#6d6a64;--line:#d9d3c7;--mat:#0f5a46;--paper:#fbf9f4;--S:220px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:Pretendard,system-ui,sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;background:#0d3f33}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+.mono{font-family:'JetBrains Mono',monospace}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:18px;padding:14px 22px;background:rgba(10,40,33,.78);backdrop-filter:blur(8px);color:#fff}
+.topbar .logo{font:18px 'Archivo Black';letter-spacing:-.01em;color:#fff;text-decoration:none}.topbar .logo b{color:#ffd23f}
+.topbar nav{display:flex;gap:14px;margin-left:auto;font:700 12px 'JetBrains Mono';letter-spacing:.06em}
+.topbar nav a{color:#d8e6e0;text-decoration:none;padding:6px 10px;border-radius:20px}.topbar nav a:hover{background:rgba(255,255,255,.12)}
+.topbar nav a.on{background:#ffd23f;color:#000}
+/* stage */
+.stage{position:relative;min-height:100vh;background:url(assets/desk.jpg) center/cover no-repeat;overflow:hidden;touch-action:none}
+.stage:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 80%);pointer-events:none}
+.title{position:absolute;left:50%;top:70px;transform:translateX(-50%);text-align:center;z-index:5;color:#fff;width:min(760px,92vw);pointer-events:none}
+.title p{font:700 11px 'JetBrains Mono';letter-spacing:.18em;color:#ffd23f}
+.title h1{font:900 clamp(24px,3vw,40px)/1.15 Pretendard;letter-spacing:-.03em;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.title small{display:block;font-size:14px;margin-top:8px;color:#e6f1ec;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.chips{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);padding:8px 10px;border-radius:40px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.chips span{height:30px;padding:0 10px;border-radius:20px;display:flex;align-items:center;background:#eee;filter:grayscale(1);opacity:.45;transition:all .4s}
+.chips span img{height:16px;width:auto}
+.chips span.on{filter:none;opacity:1;box-shadow:0 0 0 2px #ffd23f}
+.chips b{font:700 12px 'JetBrains Mono';margin:0 4px 0 6px}
+.board{position:absolute;z-index:2;width:calc(var(--S)*2);height:calc(var(--S)*2)}
+.slot{position:absolute;width:calc(var(--S)*1.56);height:calc(var(--S)*1.56)}
+.slot svg{width:100%;height:100%;overflow:visible}
+.slot path{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.75);stroke-width:.9;stroke-dasharray:3 2.2}
+.slot .hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.55;filter:grayscale(1) brightness(3);width:30%;pointer-events:none}
+.slot.lit path{fill:rgba(255,210,63,.18);stroke:#ffd23f;stroke-dasharray:none;stroke-width:1.4}
+.piece{position:absolute;z-index:10;width:calc(var(--S)*1.56);height:calc(var(--S)*1.56);cursor:grab;transition:transform .25s;filter:drop-shadow(0 14px 18px rgba(0,0,0,.38));will-change:left,top,transform;user-select:none;-webkit-user-select:none}
+.piece svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.piece .hit{pointer-events:all}
+.piece:hover{transform:scale(1.04) rotate(var(--r))!important}
+.piece.drag{cursor:grabbing;z-index:30;transition:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.piece.fly{transition:left .7s cubic-bezier(.2,.9,.25,1.15),top .7s cubic-bezier(.2,.9,.25,1.15),transform .7s}
+.piece.done{cursor:pointer;z-index:9;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.piece.done:hover{transform:none!important}
+.piece .tagp{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#ffd23f;color:#000;font:700 11px 'JetBrains Mono';padding:4px 9px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25);pointer-events:none}
+.piece.done .tagp{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:70;background:#fff;border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.35);display:flex;gap:16px;align-items:center;padding:14px 16px 14px 14px;width:min(560px,92vw);transition:transform .5s cubic-bezier(.2,.9,.25,1.1)}
+.toast.on{transform:translate(-50%,0)}
+.toast .tl{width:96px;height:84px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}.toast .tl img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.toast .tx b{font:700 11px 'JetBrains Mono';color:var(--acc);letter-spacing:.12em}
+.toast .tx h3{font:900 18px/1.25 Pretendard;letter-spacing:-.02em;margin-top:3px}
+.toast .tx p{font-size:13px;color:var(--g);margin-top:3px;line-height:1.45}
+.toast .tx a{display:inline-block;margin-top:8px;font:800 13px Pretendard;color:#fff;background:var(--ink);padding:7px 12px;border-radius:20px;text-decoration:none;cursor:pointer}
+.toast .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#999}
+.help{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;color:#fff;font-size:13px;font-weight:700;background:rgba(0,0,0,.45);padding:9px 14px;border-radius:30px}
+.help button{border:0;background:#ffd23f;color:#000;font:800 12px Pretendard;padding:7px 12px;border-radius:20px;cursor:pointer}
+.done-badge{position:absolute;z-index:40;left:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#ffd23f;color:#000;padding:14px 22px;border-radius:16px;font:900 22px Pretendard;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:all .6s cubic-bezier(.2,.9,.25,1.3);pointer-events:none}
+.done-badge small{display:block;font:700 11px 'JetBrains Mono';letter-spacing:.14em;margin-bottom:4px}
+.done-badge.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+/* career reveal */
+.career{background:var(--iv);padding:80px 24px 90px;display:none}
+.career.on{display:block}
+.career .hd{max-width:1180px;margin:0 auto}
+.career .hd p{font:700 12px 'JetBrains Mono';letter-spacing:.16em;color:var(--acc)}
+.career .hd h2{font:900 clamp(32px,5vw,64px)/1.05 Pretendard;letter-spacing:-.04em;margin-top:10px}
+.career .hd small{display:block;font-size:16px;color:var(--g);margin-top:12px;line-height:1.6}
+.tline{max-width:1180px;margin:40px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.tline:before{content:'';position:absolute;left:0;right:0;top:36px;height:3px;background:var(--ink)}
+.tc{position:relative;padding-top:62px;cursor:pointer}
+.tc .dot{position:absolute;top:24px;left:0;width:26px;height:26px;border-radius:50%;background:var(--acc);border:4px solid var(--iv);box-shadow:0 0 0 2px var(--ink)}
+.tc .yr{position:absolute;top:0;left:0;font:700 12px 'JetBrains Mono'}
+.tc .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.tc:hover .card{transform:translateY(-6px);box-shadow:0 24px 40px rgba(0,0,0,.12)}
+.tc .lgb{height:84px;display:grid;place-items:center;padding:14px}.tc .lgb img{max-height:40px;max-width:80%;width:auto}
+.tc .lgb.pba{padding:0}.tc .lgb.pba img{max-height:84px;max-width:100%}
+.tc .ph{aspect-ratio:16/10;background:#f1f1f0}.tc .ph img{width:100%;height:100%;object-fit:cover}
+.tc .bd{padding:14px 16px 16px}.tc .bd b{font:700 11px 'JetBrains Mono';color:var(--acc);letter-spacing:.08em}
+.tc .bd h3{font:800 17px/1.3 Pretendard;margin-top:6px;letter-spacing:-.02em}.tc .bd p{font-size:13px;color:var(--g);margin-top:6px;line-height:1.5}
+.tc .bd span{display:inline-block;margin-top:10px;font:800 12px Pretendard;color:var(--acc)}
+.prof{max-width:1180px;margin:50px auto 0;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.prof .bx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.prof .bx h4{font:700 12px 'JetBrains Mono';letter-spacing:.12em;color:var(--acc);margin-bottom:12px}
+.prof .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #ddd;font-size:14px}.prof .row:last-child{border:0}.prof .row b{font-weight:800}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.links a{background:var(--ink);color:#fff;text-decoration:none;padding:12px 16px;border-radius:30px;font-weight:800;font-size:14px}
+.links a.w{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+footer{background:#0d3f33;color:#a9c4ba;padding:22px 24px;font:11px 'JetBrains Mono';display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* case drawer */
+.case{position:fixed;inset:0;z-index:150;pointer-events:none}
+.case .bg{position:absolute;inset:0;background:rgba(10,10,10,.55);opacity:0;transition:opacity .4s}
+.case .panel{position:absolute;top:0;right:0;bottom:0;width:min(1180px,94vw);background:var(--iv);transform:translateX(102%);transition:transform .7s cubic-bezier(.7,0,.2,1);overflow-y:auto;overscroll-behavior:contain}
+.case.on{pointer-events:auto}.case.on .bg{opacity:1}.case.on .panel{transform:none}
+.case .close{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;background:rgba(242,238,229,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.case .close button{background:var(--ink);color:#fff;border:0;border-radius:30px;padding:9px 16px;font:700 12px 'JetBrains Mono';cursor:pointer}
+.case .close span{font:700 12px 'JetBrains Mono';letter-spacing:.1em;color:var(--acc)}
+.cv{padding:30px 26px 80px}
+.cv .top{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:end}
+.cv h2{font:800 clamp(30px,4vw,54px)/1.1 Pretendard;letter-spacing:-.035em}
+.cv .lead{font-size:16px;line-height:1.7;color:var(--g);margin-top:14px}
+.cv .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cv .meta div{border-top:1.5px solid var(--ink);padding-top:8px}
+.cv .meta dt{font:700 11px 'JetBrains Mono';color:var(--acc);letter-spacing:.08em}.cv .meta dd{font-size:14px;font-weight:700;margin-top:4px}
+.cv .par{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.cv .par div{background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line)}
+.cv .par div:last-child{background:var(--ink);color:var(--iv);border-color:var(--ink)}
+.cv .par b{font:700 11px 'JetBrains Mono';letter-spacing:.1em;color:var(--acc)}
+.cv .par li{list-style:none;font-size:14.5px;line-height:1.55;margin-top:8px;padding-left:14px;position:relative}
+.cv .par li:before{content:'—';position:absolute;left:0;color:var(--acc)}
+.cv .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.cv .gal figure{border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:1;border:1px solid var(--line);position:relative;cursor:zoom-in}
+.cv .gal figure.w2{grid-column:span 2;aspect-ratio:2/1.02}
+.cv .gal img{width:100%;height:100%;object-fit:contain}
+.cv .gal figure.cover img{object-fit:cover}
+.cv .gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px}
+.cv .src{font-size:11px;color:#999;margin-top:18px}
+.widget{margin-top:34px;background:#fff;border-radius:18px;padding:26px;border:1px solid var(--line)}
+.widget h4{font:700 12px 'JetBrains Mono';letter-spacing:.1em;color:var(--acc);margin-bottom:16px}
+.race .r{display:grid;grid-template-columns:90px 1fr 60px;gap:12px;align-items:center;margin:9px 0;font-weight:700}
+.race .bar{height:26px;background:#eee;border-radius:4px;overflow:hidden}.race .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.race .r.me .bar i{background:var(--acc)}.race .r span:last-child{font:16px 'Archivo Black';text-align:right}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tl div{border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.45;font-weight:600;opacity:.25;transform:translateY(10px);transition:all .5s}
+.tl div.on{opacity:1;transform:none;border-color:var(--ink)}
+.tl div b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-bottom:8px}
+.tl div:last-child.on{background:var(--acc);color:#fff;border-color:var(--acc)}.tl div:last-child b{background:#fff;color:var(--acc)}
+.term{background:#0d0d0d;color:#cfe8cf;border-radius:14px;padding:20px;font:13px/1.7 'JetBrains Mono';min-height:210px;white-space:pre-wrap}
+.term .p{color:var(--acc)}
+.gauge{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.gauge svg{width:150px;height:150px}
+.gauge circle{fill:none;stroke-width:14}
+.gauge .t{font:34px 'Archivo Black'}
+.lb{position:fixed;inset:0;background:rgba(8,8,8,.92);z-index:250;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:92vw;max-height:88vh;border-radius:8px;background:#fff}
+
+.cv .tag{font:700 12px 'JetBrains Mono';letter-spacing:.14em;color:var(--acc);display:block;margin-bottom:12px}
+.lg{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:6px;line-height:0;vertical-align:middle}.lg img{width:auto;display:block}
+@media(max-width:820px){.chips{display:none}.title{top:64px}.title h1{font-size:22px}.help{font-size:12px;white-space:nowrap;padding:8px 10px;gap:6px}.help .hl{display:none}.topbar nav{display:none}.tline{grid-template-columns:1fr 1fr}.tline:before{display:none}.prof{grid-template-columns:1fr}.cv .top,.cv .par{grid-template-columns:1fr}.cv .gal{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr}.title small{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="logo" href="#">CSM<b>·</b>PUZZLE</a><nav><a href="../">v1 쇼룸</a><a href="../v2/">v2 트랜스포머</a><a class="on" href="#">v3 퍼즐</a><a href="../choi_sungmin_portfolio_2026.pdf" target="_blank">PDF</a><a href="mailto:smsmart91@gmail.com">CONTACT</a></nav></header>
+
+<section class="stage" id="stage">
+  <div class="title"><p>PRODUCT PLANNER PORTFOLIO · v3</p><h1>브랜드 조각 4개를 맞추면<br>최성민의 이력이 열립니다</h1></div>
+  <div class="chips" id="chips"></div>
+  <div class="board" id="board"></div>
+  <div class="help" id="help"><span>🧩 <span class="hl">조각을 가운데로 끌어오거나 눌러 보세요 · </span><span id="cnt">0</span> / 4</span><button id="auto">한 번에 맞추기</button><button id="reset" style="background:#fff">섞기</button></div>
+  <div class="done-badge" id="doneb"><small>PUZZLE COMPLETE</small>8년의 이력이 열렸습니다 ↓</div>
+</section>
+
+<section class="career" id="career">
+  <div class="hd"><p>CAREER UNLOCKED · 2018 → 2026</p><h2>네 조각이 모여<br>한 명의 상품기획자가 됐습니다</h2><small>스포츠 용품에서 시작해 완성차 브랜드 굿즈, 구강케어와 해외 입점까지. 카드를 누르면 프로젝트 상세가 열립니다.</small></div>
+  <div class="tline" id="tline"></div>
+  <div class="prof">
+    <div class="bx"><h4>PROFILE · 최성민</h4>
+      <div class="row"><span>직무</span><b>상품기획 · 상품개발 PM (8년 차)</b></div>
+      <div class="row"><span>2026.06 – 현재</span><b>라이브오랄스 · 상품개발 PM · 과장</b></div>
+      <div class="row"><span>2022.08 – 2026.03</span><b>오토앤 · 상품기획 · 대리</b></div>
+      <div class="row"><span>2018.11 – 2022.06</span><b>와우플랫폼유니버스 · 빌리보드 · 대리</b></div>
+      <div class="row"><span>강점</span><b>시장조사 · 제조 감리 · 인허가 · 해외 입점 · AI 자동화</b></div>
+    </div>
+    <div class="bx"><h4>MORE · 연락</h4><p style="font-size:14px;line-height:1.6;color:var(--g)">같은 이력을 다른 방식으로도 볼 수 있습니다.</p>
+      <div class="links" style="margin-top:14px"><a href="mailto:smsmart91@gmail.com?subject=[면접 제안] 최성민님 포트폴리오 보고 연락드립니다">면접 제안하기 ✉</a><a class="w" href="tel:01055908597">010-5590-8597</a><a class="w" href="../choi_sungmin_portfolio_2026.pdf" target="_blank">PDF</a><a class="w" href="../">v1 쇼룸</a><a class="w" href="../v2/">v2 트랜스포머</a></div>
+    </div>
+  </div>
+  <p class="mono" style="max-width:1180px;margin:26px auto 0;font-size:11px;color:#a29e95">각 로고는 해당 브랜드의 상표이며, 협업·납품·입점 이력을 나타내기 위해 표시했습니다. 배경은 AI로 생성한 이미지입니다.</p>
+</section>
+<footer><span>© 2026 CHOI SUNGMIN · smsmart91@gmail.com</span><span>PORTFOLIO v3 · PUZZLE MODE</span></footer>
+
+<div class="toast" id="toast"><button class="x" id="tx">×</button><div class="tl" id="tlg"></div><div class="tx"><b id="tb"></b><h3 id="th"></h3><p id="tp"></p><a id="ta">프로젝트 자세히 보기 ↗</a></div></div>
+<canvas id="conf"></canvas>
+<div class="case" id="case"><div class="bg" data-close></div><div class="panel" id="panel"></div></div>
+<div id="lb" style="position:fixed;inset:0;background:rgba(8,8,8,.92);z-index:250;display:none;align-items:center;justify-content:center;cursor:zoom-out"><img alt="" style="max-width:92vw;max-height:88vh;border-radius:8px;background:#fff"></div>
+
+<script>
+function I(k){return '../img/'+k+'.jpg'}
+var BR={genesis:{n:'GENESIS',logo:'../logo/genesis.svg',bg:'#111'},hyundai:{n:'HYUNDAI',logo:'../logo/hyundai.svg',bg:'#fff'},oliveyoung:{n:'OLIVE YOUNG',logo:'../logo/oliveyoung.svg',bg:'#fff'},pba:{n:'PBA',logo:'../logo/pba.jpg',bg:'#0e4d8c'}};
+var PB={genesis:'genesis',more:'genesis',hcol:'hyundai',restyle:'hyundai',cento:'pba',oy:'oliveyoung'};
+function logoTag(k,h){var b=BR[k];return '<span class="lg" style="background:'+b.bg+'"><img src="'+b.logo+'" alt="'+b.n+'" style="height:'+(h||22)+'px"></span>'}
+var P=[
+{id:'genesis',ch:'1',no:'1.1',co:'오토앤 · 2023',cat:'AUTO / LIFESTYLE',color:'#2a2522',img:'g_wallets',name:'제네시스 BL 굿즈 제안 → 컬렉션 제작',big:'1/4',bigs:'경쟁사 대비 굿즈 수',price:'오토앤 제조',
+ title:'제네시스 굿즈는 왜 경쟁사의 1/4일까?',lead:'국내 브랜드 부티크 품목을 전수 비교해 빈 카테고리를 찾고, 3개 축으로 제안해 실제 부티크 상품 제작까지 이어갔습니다.',
+ meta:[['기간','2023.04 – 2023.07'],['고객사','제네시스 (현대자동차)'],['역할','시장·경쟁사 분석, 품목 기획, 제안, 제작'],['결과','오토앤 제조 가죽 소품·굿즈 부티크 등록']],
+ par:[['PROBLEM',['패션·키즈·펫·아웃도어 카테고리 공백','중가 품목 편중, 콜라보 레퍼런스 부족']],['ACTION',['굿즈 3축: Essential · VIP · Sustainable','소싱 · 신규 디자인 · 콜라보 3방식','G80 실구매자 데이터로 지급품 선정']],['RESULT',['업사이클링 카드 지갑 6컬러 등 제작','VIP 기프트 & G80 지급품 제안 (2023.07)']]],
+ widget:'race',
+ gal:[['bl_cover','BL 굿즈 제안서 표지','w2 cover'],['bl_journey','고객 하루 여정으로 품목 설계','w2 cover'],['bl_analysis','경쟁사·제네시스 카테고리 분석','w2 cover'],['bl_summary','굿즈 타입 × 실행 방식','w2 cover'],['g_70','가죽 스마트폰 카드 지갑'],['g_72','마그마 에디션 카드 지갑'],['g_92','가죽 명함 지갑'],['g_116','인슐레이트 컵'],['g_59','로고 패턴 담요'],['g_125','G70 에어매트 · 공급'],['g_157','에바솔로 보틀 · 공급'],['g_158','에어백 에코백 · 공급']],
+ src:'출처: 제네시스 BL 굿즈 제안 ver1.0(23.04)·2차(23.05)·VIP 기프트 제안(23.07), 제네시스 부티크 상품 고시정보'},
+{id:'restyle',ch:'1',no:'1.3',co:'오토앤 · 2023',cat:'UPCYCLING',color:'#1f37e0',img:'rs_201',name:'현대 리스타일 업사이클링 키링',big:'80%+',bigs:'폐자재 활용',price:'GOOD DESIGN 2024',
+ title:'자동차 폐자재가 굿디자인 어워드 컬렉션이 되기까지',lead:'현대자동차 리스타일(Re:Style) 컬렉션의 업사이클링 가죽 키링 4종을 제작했습니다(현대컬렉션 상품 고시정보상 제조사: 오토앤).',
+ meta:[['기간','2023'],['고객사','현대자동차 (현대컬렉션)'],['역할','가죽 키링 4종 제작'],['채널','현대컬렉션샵 · 성수 리스타일 전시']],
+ par:[['CONTEXT',['폐차 부품·자투리 가죽 등 폐자재 80% 이상 활용 컬렉션','가죽 파우치는 후크·지퍼 외 전부 재활용 소재']],['EXHIBITION',['2023.03.23 – 04.09 · 성수 AP AGAIN','2019년 프로젝트 시작 후 국내 첫 전시','현장 카페에서 키링 등 굿즈 전시·판매']],['RESULT',['굿디자인 어워드 2024 리사이클링 부문 선정 컬렉션','iF 디자인 어워드 2024 수상 마크 표기 컬렉션']]],
+ widget:'gauge',
+ gal:[['rs_199','가죽 파우치 키링'],['rs_200','가죽 키링'],['rs_201','가죽 필통 키링'],['rs_202','가죽 테슬 키링']],
+ src:'출처: 현대자동차 보도자료(2023.03.22), Good Design Award, 현대컬렉션 상품 고시정보'},
+{id:'hcol',ch:'1',no:'1.2',co:'오토앤 · 2023',cat:'COLLECTION',color:'#0c2d6b',img:'hc_wine_leather',name:'현대컬렉션 \'23 아이템 기획',big:'12',bigs:'품목 Feasibility',price:'SOURCING · NEW DESIGN',
+ title:'12개 품목, 만들 수 있는지부터 증명했습니다',lead:'현대컬렉션 2023 시즌 굿즈 후보 12개를 소싱·그래픽 변경·신규 디자인으로 나누고, 품목마다 MOQ·컬러·리드타임·협업 범위를 확인한 Feasibility check 제안서를 만들었습니다.',
+ meta:[['기간','2023.06 – 2023.08'],['고객사','현대자동차 (현대컬렉션)'],['역할','품목 소싱, 실현 가능성 검토, 제안서·일정 관리'],['산출물','Feasibility check 제안서 (2023.07.05)']],
+ par:[['STRUCTURE',['소싱 4 · 그래픽 변경 6 · 신규 디자인 2','차량용품 · 스테이셔너리 · 썸머굿즈 · 와인용품']],['CHECK',['품목별 MOQ · 컬러 · 샘플/양산 리드타임','익스클루시브·콜라보·로고플레이·패키징 가능 범위','커스텀 범위·패키지·기타 체크리스트']],['RESULT',['6~8월 단계별 일정: 제안 → 피드백 → 샘플링','신규 디자인 와인가방 2종 (아이오닉 가죽 · 리사이클 PET 펠트)']]],
+ widget:'hcmatrix',
+ gal:[['hc_overview','품목 요약 (소싱·그래픽·신규 디자인)','w2 cover'],['hc_schedule','월별 진행 스케줄','w2 cover'],['hc_wine_leather','신규 디자인 · 가죽 와인가방'],['hc_wine_felt','신규 디자인 · 펠트 와인가방'],['hc_plate','소싱 · 주차번호 알림판'],['hc_ball','그래픽 · 투명 비치볼'],['hc_tube','그래픽 · 튜브 세트'],['hc_bag','그래픽 · 썸머 방수백'],['hc_umbrella','그래픽 · 경량 우산'],['hc_towel','그래픽 · 썸머 타올']],
+ src:'출처: 오토앤 \'23 Hyundai Collection Items Feasibility check (2023.07.05). 품목 사진은 소싱·디자인 검토용 후보 이미지'},
+{id:'cento',ch:'2',no:'2.1',co:'와우플랫폼유니버스 · 2018–2022',cat:'SPORTS GEAR',color:'#17663f',img:'c_ch1',name:'PBA 공식 기어 CENTO 라인업',big:'70+',bigs:'라인업 기획·출시',price:'LIMITED 20',
+ title:'PBA 공식 기어 CENTO, 라인업을 처음부터',lead:'프로선수 자문과 수요조사로 스펙을 정하고, 중국·국내 제조처를 직접 발굴해 큐부터 소모품까지 70여 종을 만들었습니다.',
+ meta:[['기간','2018.11 – 2022.06'],['브랜드','CENTO (PBA GEAR Special Edition)'],['역할','상품기획·제품개발 총괄'],['제조','CNC 금속 가공·성형·실리콘 사출 감리']],
+ par:[['DEFINE',['프로선수 자문단 FGI로 스펙 정의','입문·중급·한정판 3단계 큐 라인업']],['DESIGN',['20·50자루 한정판, 고유 넘버 각인 금속 워런티 카드','복제 불가 가품방지 정품인증 스티커','큐 가방 대용 큐 박스 패키지']],['RESULT',['라인업 70여 종 기획·출시','줄판 9 · 쵸크 케이스 8 · 그립 6컬러 운영','전국 공식 유통사 체계 구축']]],
+ widget:'cfglink',
+ gal:[['c_cue1','한정판 큐 A'],['c_cue2','한정판 큐 B'],['c_cue3','중급자용 큐'],['c_box','선골 패키지'],['c_tip','팁 패키지'],['c_joint','조인트 캡'],['c_burn','버니셔'],['c_leather','팁 교정 가죽']],
+ src:'출처: CENTO 제품 상세정보(2022) 원본 사진'},
+{id:'oy',ch:'2',no:'2.3',co:'라이브오랄스 · 2026',cat:'GLOBAL RETAIL',color:'#0f6d73',img:'p_whit',name:'올리브영 US 입점 6 SKU',big:'6',bigs:'SKU 입점',price:'NO AGENCY',
+ title:'대행사 없이, 미국 수출 실무를 처음부터 끝까지',lead:'치약·치아미백제·칫솔 6개 SKU의 올리브영 US 입점을 규제·라벨·통관·물류까지 직접 마무리했습니다.',
+ meta:[['기간','2026.06 – 2026.11'],['채널','올리브영 US'],['역할','입점 요건 대응, MD 협의, 통관·물류 실무'],['결과','2026.11 미국 물류센터 입고']],
+ par:[['PROBLEM',['MoCRA·영문 라벨·통관 요건을 처음부터 정리','영문 단상자 신규 생산 시 일정·비용 부담']],['ACTION',['SKU별 24개 항목 서류 체크리스트','FDA 시설등록·제품 리스팅 직접 제출','기존 재고 영문 오버라벨 방식 협의']],['RESULT',['6 SKU 입점, FDA 등록 전건 승인','HS·판매세 코드, DDP 통관 후 입고']]],
+ widget:'timeline',
+ gal:[['p_whit','치약','cover'],['p_gel','치아미백 젤 키트','cover'],['p_brush','칫솔','cover']],
+ src:'제품 이미지: 라이브오랄스 공식몰'},
+{id:'oral',ch:'2',no:'2.2',co:'라이브오랄스 · 2026',cat:'ORAL CARE',color:'#8f8f93',img:'p_tooth',name:'구강케어 신제품 PM 9개 라인',big:'9',bigs:'동시 운영 라인',price:'200+ 협의',
+ title:'의약외품부터 공산품까지, 9개 라인을 동시에',lead:'치과병원 연계 구강케어 브랜드에서 제조사 발굴부터 양산 감리, 허가·표시사항까지 신제품을 책임지고 있습니다.',
+ meta:[['기간','2026.06 – 현재'],['품목','치아미백제·가글·유산균·전동칫솔 등'],['역할','상품개발 PM'],['협의','제조사 협의 200건+ (5개월)']],
+ par:[['QUALITY',['허가증 최우선 기준으로 단상자·표시사항 검수','전동칫솔 불량 판정·AS 기준 수립']],['PROCESS',['제조사 발굴·견적·샘플·양산 감리','패키지 리뉴얼·인쇄 사양·EPR 대응']],['RESULT',['9개 라인 동시 운영','CS 표준 처리 프로세스 운영']]],
+ widget:null,
+ gal:[['p_tooth','전동칫솔','cover'],['p_gargle','가글','cover'],['p_pro','구강 유산균','cover'],['p_gel','치아미백 젤 키트','cover']],
+ src:'제품 이미지: 라이브오랄스 공식몰'},
+{id:'ai',ch:'3',no:'3.1',co:'라이브오랄스 · 2026',cat:'AI WORKFLOW',color:'#141414',img:'ai_home',name:'AI로 일하는 상품기획',big:'21',bigs:'업무 자동화 구축',price:'THIS SITE',
+ title:'반복 업무는 시스템에게, 판단은 기획자에게',lead:'입사 3주 차에 AI TF를 발의하고, 외주 없이 사내 업무 자동화와 AI 업무 포털을 직접 만들었습니다. 이 사이트도 직접 만들었습니다.',
+ meta:[['기간','2026.07 – 현재'],['역할','AI TF 발의·부팀장'],['도구','Apps Script · Gemini API · Claude'],['범위','마케팅·영업·디자인·개발 전사']],
+ par:[['BUILD',['사내 업무 자동화 21건 (전사 48건 중)','사내 AI 업무 포털 77개 기능']],['DATA',['인스타 광고소재 TOP50 매일 자동 수집','AI 검색 노출(GEO) 누적 849건 측정','공구 셀러 367명 시딩 대시보드']],['RESULT',['시장·경쟁 데이터가 매일 자동으로 쌓이는 기획 환경']]],
+ widget:'term',
+ gal:[['ai_home','사내 AI 업무 포털','w2 cover'],['ai_insta','광고소재 TOP50 수집','w2 cover'],['ai_geo','AI 검색 노출 측정','w2 cover'],['ai_seed','공구 셀러 대시보드','w2 cover']],
+ src:'사내 시스템 화면 일부'},
+{id:'more',ch:'1',no:'1.4',co:'오토앤 · 2022–2024',cat:'MORE',color:'#555',img:'pouch_eva',name:'브랜드 확장 기획 · 출시 전 테스트',big:'+3',bigs:'추가 프로젝트',price:'MORE',
+ title:'브랜드 확장 기획과 출시 전 사용자 테스트',lead:'제네시스 글로벌 액세서리 디자인, 차량등록증 커버, 골프 라이선스 사업 방향, 그리고 일본 카샴푸 국내 도입 전 사용자 테스트까지.',
+ meta:[['2022.08–09','제네시스 글로벌 액세서리 디자인 개발'],['2023.03','차량등록증 커버 방향성 제안'],['2023.05','골프 라이선스 사업 방향성 기획'],['2024.07','SOFT99 카샴푸 사용자 테스트']],
+ par:[['DESIGN',['EVA·멀티 레더·경량 파우치 디자인 시안','권역별 응급·도로안전 키트 구성 분석']],['STRATEGY',['친환경 소재 커버로 첫 고객 경험 설계','라이선시·에이전시 구조와 단계별 품목 진입안']],['TEST',['13문항 사용자 설문 설계 (9명 응답)','향 9.0 · 세척력 7.2 (10점) → 희석비·가격 기준 수립']]],
+ widget:null,
+ gal:[['pouch_eva','EVA 파우치 시안','w2 cover'],['pouch_leather','멀티 레더 파우치','w2 cover'],['kit','권역별 키트 분석','w2 cover'],['reg_leather','등록증 커버 소재 검토','w2 cover'],['golf','골프 라이선스 사업 구조','w2 cover'],['soft_chart','SOFT99 테스트 결과','w2']],
+ src:'출처: 제네시스 글로벌 악세서리 디자인 개발(22.08~09), 자동차등록증 커버 방향성 제안 v2.0(23.03), 라이선스 사업(골프) 방향성 기획안(23.05), SOFT99 카샴푸 테스트 설문(24.07)'}
+];
+
+// ===== puzzle definition =====
+var PZ=[
+ {id:'genesis',brand:'genesis',col:0,row:0,edges:[0,1,-1,0],color:'#1b1b1d',photo:'g_wallets',open:'genesis',yr:'2022 – 2026',co:'오토앤',h:'제네시스 BL 굿즈 제안 → 컬렉션 제작',p:'경쟁사 대비 1/4 수준이던 부티크 품목을 분석해 제안하고, 오토앤 제조 가죽 소품을 부티크에 공급'},
+ {id:'hyundai',brand:'hyundai',col:1,row:0,edges:[0,0,1,-1],color:'#0b3a78',photo:'hc_wine_leather',open:'hcol',yr:'2023',co:'오토앤',h:'현대컬렉션 아이템 기획 · 리스타일 키링',p:'시즌 굿즈 12개 품목 Feasibility 제안, 굿디자인 2024 선정 리스타일 컬렉션 키링 4종 제작'},
+ {id:'pba',brand:'pba',col:0,row:1,edges:[1,-1,0,0],color:'#0e4d8c',photo:'c_ch1',open:'cento',yr:'2018 – 2022',co:'와우플랫폼유니버스 · 빌리보드',h:'PBA 공식 기어 CENTO 라인업 70+',p:'프로선수 자문으로 스펙을 정의하고 중국·국내 제조처를 직접 발굴해 큐부터 소모품까지 기획·출시'},
+ {id:'oliveyoung',brand:'oliveyoung',col:1,row:1,edges:[-1,0,0,1],color:'#7fbf3a',photo:'p_whit',open:'oy',yr:'2026',co:'라이브오랄스',h:'올리브영 US 입점 6 SKU',p:'대행사 없이 FDA 등록·영문 라벨·통관·물류를 직접 처리해 미국 물류센터 입고까지 완료'}
+];
+// jigsaw path (core 0..100, edges: top,right,bottom,left : 0 flat, 1 out, -1 in)
+var KN=[[0.35,0],[0.40,0,0.40,0.10,0.37,0.15],[0.32,0.22,0.40,0.28,0.50,0.28],[0.60,0.28,0.68,0.22,0.63,0.15],[0.60,0.10,0.60,0,0.65,0]];
+function edgePath(ax,ay,bx,by,nx,ny,type){var L=100,s='';function P(t,o){return [(ax+(bx-ax)*t+nx*o*L*type).toFixed(2),(ay+(by-ay)*t+ny*o*L*type).toFixed(2)].join(' ')}
+ if(!type)return ' L '+bx+' '+by;s+=' L '+P(KN[0][0],KN[0][1]);for(var i=1;i<5;i++){var k=KN[i];s+=' C '+P(k[0],k[1])+' '+P(k[2],k[3])+' '+P(k[4],k[5])}return s+' L '+bx+' '+by}
+function piecePath(e){return 'M 0 0'+edgePath(0,0,100,0,0,-1,e[0])+edgePath(100,0,100,100,1,0,e[1])+edgePath(100,100,0,100,0,1,e[2])+edgePath(0,100,0,0,-1,0,e[3])+' Z'}
+function pieceSVG(z,full){var id='c_'+z.id,b=BR[z.brand],d=piecePath(z.edges),lg=z.brand==='pba',Y=z.edges[2]===-1?44:64;
+ return '<svg viewBox="-28 -28 156 156"><defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><pattern id="gp_'+z.id+'" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".4"/></pattern></defs>'+
+ '<g clip-path="url(#'+id+')"><rect x="-28" y="-28" width="156" height="156" fill="'+z.color+'"/>'+
+ '<image href="'+I(z.photo)+'" x="-22" y="-22" width="144" height="144" preserveAspectRatio="xMidYMid slice" opacity=".92"/>'+
+ '<rect x="-28" y="-28" width="156" height="156" fill="url(#gp_'+z.id+')"/>'+
+ '<rect x="-28" y="'+(Y-6)+'" width="156" height="'+(z.edges[2]===-1?34:70)+'" fill="'+z.color+'" opacity=".82"/>'+
+ '<g stroke="#fff" stroke-width=".5" opacity=".85" fill="none"><path d="M6 96 H94"/><path d="M6 93 V99 M94 93 V99"/><path d="M98 6 V54"/><path d="M95 6 H101 M95 54 H101"/></g>'+
+ '<rect x="4" y="4" width="'+(z.yr.length*2.9+6)+'" height="8" rx="4" fill="rgba(0,0,0,.55)"/><text x="7" y="9.6" font-family="JetBrains Mono" font-size="4.4" fill="#ffd23f" letter-spacing=".3">'+z.yr+'</text>'+
+ (lg?'<image href="'+b.logo+'" x="22" y="'+(Y-2)+'" width="56" height="26" preserveAspectRatio="xMidYMid meet"/>':'<rect x="16" y="'+Y+'" width="68" height="20" rx="3" fill="'+(b.bg)+'" stroke="#fff" stroke-width=".6"/><image href="'+b.logo+'" x="20" y="'+(Y+2.5)+'" width="60" height="15" preserveAspectRatio="xMidYMid meet"/>')+
+ '</g><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1.1"/><path class="hit" d="'+d+'" fill="transparent"/></svg>'}
+// ===== layout =====
+var stage=document.getElementById('stage'),board=document.getElementById('board'),S=220,BX=0,BY=0,placed={};
+function layout(){var w=innerWidth,h=Math.max(innerHeight,640),mob=w<820;S=Math.round(Math.min(mob?w*0.36:w*0.15,mob?170:260,h*0.26));document.documentElement.style.setProperty('--S',S+'px');
+ BX=Math.round(w/2-S);BY=Math.round(mob?200:(h*0.5-S+30));stage.style.height=(mob?BY+2*S+90+1.56*S*1.9+40:h)+'px';board.style.left=BX+'px';board.style.top=BY+'px';
+ document.getElementById('chips').style.top=(BY-62)+'px';document.getElementById('help').style.top=(BY+2*S+30)+'px';document.getElementById('doneb').style.top=(BY+S)+'px';
+ PZ.forEach(function(z){var sl=document.getElementById('s_'+z.id);sl.style.left=(z.col*S-0.28*S)+'px';sl.style.top=(z.row*S-0.28*S)+'px';var el=document.getElementById('p_'+z.id);if(placed[z.id]){el.style.left=(BX+z.col*S-0.28*S)+'px';el.style.top=(BY+z.row*S-0.28*S)+'px'}else if(!el.dataset.moved){var hp=home(z,mob,w,h);el.style.left=hp[0]+'px';el.style.top=hp[1]+'px'}})}
+function home(z,mob,w,h){var i=PZ.indexOf(z),P=1.56*S;if(mob){var gap=(w-2*P)/3;return [gap+(i%2)*(P+gap),BY+2*S+80+Math.floor(i/2)*(P*0.9)]}var left=i%2===0,xs=left?[w*0.06,w*0.12]:[w*0.94-P,w*0.88-P];var ys=[h*0.18,h*0.58];var k=Math.floor(i/2);return [xs[k],ys[k]]}
+// ===== build =====
+(function(){PZ.forEach(function(z){var sl=document.createElement('div');sl.className='slot';sl.id='s_'+z.id;sl.innerHTML='<svg viewBox="-28 -28 156 156"><path d="'+piecePath(z.edges)+'"/></svg><img class="hint" src="'+BR[z.brand].logo+'" alt="">';board.appendChild(sl);
+ var el=document.createElement('div');el.className='piece';el.id='p_'+z.id;var r=(Math.random()*24-12).toFixed(1);el.style.setProperty('--r',r+'deg');el.style.transform='rotate('+r+'deg)';el.innerHTML=pieceSVG(z)+'<span class="tagp">'+BR[z.brand].n+' · 드래그</span>';stage.appendChild(el);drag(el,z)});
+ document.getElementById('chips').innerHTML='<b>BRANDS</b>'+PZ.map(function(z){var b=BR[z.brand];return '<span id="ch_'+z.id+'" style="background:'+b.bg+'"><img src="'+b.logo+'" alt="'+b.n+'"></span>'}).join('');
+ layout();addEventListener('resize',layout)})();
+function drag(el,z){var sx,sy,ox,oy,moved=false,down=false;
+ el.addEventListener('pointerdown',function(e){if(!e.target.closest('.hit')&&e.target!==el)return;if(placed[z.id]){openCase(z.open);return}down=true;moved=false;el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.left);oy=parseFloat(el.style.top);el.classList.add('drag');el.classList.remove('fly');e.preventDefault()});
+ el.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;el.style.left=(ox+dx)+'px';el.style.top=(oy+dy)+'px';el.dataset.moved=1;
+  var d=dist(el,z);document.getElementById('s_'+z.id).classList.toggle('lit',d<S*0.5)});
+ el.addEventListener('pointerup',function(e){if(!down)return;down=false;el.classList.remove('drag');document.getElementById('s_'+z.id).classList.remove('lit');if(!moved||dist(el,z)<S*0.42){snap(el,z)}})}
+function dist(el,z){var tx=BX+z.col*S-0.28*S,ty=BY+z.row*S-0.28*S;return Math.hypot(parseFloat(el.style.left)-tx,parseFloat(el.style.top)-ty)}
+function snap(el,z){el.classList.add('fly');el.style.left=(BX+z.col*S-0.28*S)+'px';el.style.top=(BY+z.row*S-0.28*S)+'px';el.style.transform='rotate(0deg)';el.style.setProperty('--r','0deg');
+ setTimeout(function(){el.classList.remove('fly');el.classList.add('done');placed[z.id]=1;document.getElementById('ch_'+z.id).classList.add('on');var n=Object.keys(placed).length;document.getElementById('cnt').textContent=n;toast(z);if(n===4)complete()},720)}
+var tt;function toast(z){var b=BR[z.brand],t=document.getElementById('toast');document.getElementById('tlg').innerHTML='<img src="'+b.logo+'" alt="">';document.getElementById('tlg').style.background=b.bg;if(z.brand==='pba')document.getElementById('tlg').style.padding='0';else document.getElementById('tlg').style.padding='10px';
+ document.getElementById('tb').textContent='UNLOCKED · '+z.yr+' · '+z.co;document.getElementById('th').textContent=z.h;document.getElementById('tp').textContent=z.p;document.getElementById('ta').onclick=function(){openCase(z.open)};t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},5200)}
+document.getElementById('tx').onclick=function(){document.getElementById('toast').classList.remove('on')};
+function complete(){var db=document.getElementById('doneb');setTimeout(function(){document.getElementById('toast').classList.remove('on')},1800);setTimeout(function(){db.classList.add('on');confetti();var c=document.getElementById('career');c.classList.add('on');buildTimeline();setTimeout(function(){c.scrollIntoView({behavior:'smooth'})},2400)},900)}
+document.getElementById('auto').onclick=function(){PZ.forEach(function(z,i){if(!placed[z.id])setTimeout(function(){snap(document.getElementById('p_'+z.id),z)},i*380)})};
+document.getElementById('reset').onclick=function(){location.reload()};
+function buildTimeline(){var order=['pba','genesis','hyundai','oliveyoung'];document.getElementById('tline').innerHTML=order.map(function(id){var z=PZ.filter(function(x){return x.id===id})[0],b=BR[z.brand];return '<div class="tc" data-open="'+z.open+'"><span class="yr">'+z.yr+'</span><i class="dot"></i><div class="card"><div class="lgb '+(z.brand==='pba'?'pba':'')+'" style="background:'+b.bg+'"><img src="'+b.logo+'" alt=""></div><div class="ph"><img src="'+I(z.photo)+'" alt=""></div><div class="bd"><b>'+z.co+'</b><h3>'+z.h+'</h3><p>'+z.p+'</p><span>자세히 보기 ↗</span></div></div></div>'}).join('')}
+function confetti(){var c=document.getElementById('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var cols=['#ffd23f','#E2531E','#2a7de1','#7fbf3a','#ffffff','#111'],ps=[];for(var i=0;i<180;i++)ps.push({x:innerWidth/2,y:innerHeight*0.45,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*6+3,c:cols[i%cols.length],a:Math.random()*6,va:(Math.random()-.5)*.4});var t=0;(function f(){t++;x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(t<160)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function widget(p){if(p.widget==='race')return '<div class="widget"><h4>국내 브랜드 부티크 등재 품목 수 (2023.04 제안서 기준)</h4><div class="race">'+[['벤츠',417],['BMW',312],['아우디',195],['제네시스',97]].map(function(r){return '<div class="r'+(r[0]==='제네시스'?' me':'')+'"><span>'+r[0]+'</span><div class="bar"><i data-w="'+(r[1]/417*100)+'"></i></div><span>'+r[1]+'</span></div>'}).join('')+'</div></div>';
+ if(p.widget==='gauge')return '<div class="widget"><h4>폐자재 활용 비율</h4><div class="gauge"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" stroke="#eee"/><circle id="gc" cx="75" cy="75" r="60" stroke="#1f37e0" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/><text x="75" y="86" text-anchor="middle" class="t">80%+</text></svg><p style="font-size:15px;line-height:1.7;max-width:420px">폐차 부품·자투리 가죽 등 버려지는 자동차 소재로 만든 컬렉션. 가죽 파우치는 후크·지퍼를 뺀 전부가 재활용 소재입니다.</p></div></div>';
+ if(p.widget==='timeline')return '<div class="widget"><h4>입점 진행 단계</h4><div class="tl">'+[['1','MD 요구 기준 SKU별 24개 항목 체크리스트'],['2','FDA MoCRA 시설등록·제품 리스팅 직접 제출'],['3','신규 생산 대신 기존 재고 영문 오버라벨 협의'],['4','HS·판매세 코드, 송장·패킹리스트, DDP'],['✓','2026.11 미국 물류센터 입고']].map(function(s){return '<div><b>'+s[0]+'</b><br>'+s[1]+'</div>'}).join('')+'</div></div>';
+ if(p.widget==='hcmatrix')return '<div class="widget"><h4>품목 분류 (2023.07 제안서 기준)</h4><div class="tl" style="grid-template-columns:repeat(3,1fr)">'+[['4','소싱 · 주차번호 알림판, 연필, 볼펜, 목베개'],['6','그래픽 변경 · 튜브 세트, 비치볼, 타올, 방수백, 블랭킷, 우산'],['2','신규 디자인 · 가죽 와인가방, 펠트 와인가방']].map(function(s){return '<div><b>'+s[0]+'</b><br>'+s[1]+'</div>'}).join('')+'</div></div>';
+ if(p.widget==='term')return '<div class="widget"><h4>오늘 아침 자동으로 일어난 일 (예시 로그)</h4><div class="term" id="term"></div></div>';
+ if(p.widget==='cfglink')return '<div class="widget"><h4>컬러 컨피규레이터</h4><p style="font-size:15px">v1 쇼룸 사이트의 <a href="../#cento" target="_blank" style="color:var(--acc);font-weight:800">CENTO 컬러 컨피규레이터</a>에서 실제 컬러 라인업을 직접 바꿔 볼 수 있습니다.</p></div>';return ''}
+function typeLog(el){var L=['<span class="p">$</span> run morning_jobs','✓ 인스타 광고소재 TOP50 수집 완료 (해시태그 21개)','✓ 경쟁사 가격·리뷰 모니터링 → 영업팀 알림 발송','✓ AI 검색 노출(GEO) 측정 기록 · 누적 849건','✓ 공구 셀러 DB 갱신 · 367명 / 컨택 271명','✓ 사내 AI 포털 업무 기능 77개 정상','<span class="p">$</span> 기획자는 이제 판단만 하면 됩니다_'];var i=0;el.innerHTML='';(function n(){if(!caseEl.classList.contains('on')||i>=L.length)return;el.innerHTML+=L[i]+'\n';i++;setTimeout(n,520)})()}
+
+var caseEl=document.getElementById('case'),panel=document.getElementById('panel');
+function openCase(id){var p=P.filter(function(x){return x.id===id})[0];if(!p)return;
+ panel.innerHTML='<div class="close"><span>'+(PB[p.id]?BR[PB[p.id]].n+' · ':'')+p.name+'</span><button data-close>CLOSE ✕</button></div><div class="cv"><div class="top"><div>'+(PB[p.id]?'<div style="margin-bottom:14px">'+logoTag(PB[p.id],34)+'</div>':'')+'<span class="tag">'+p.co+'</span><h2>'+p.title+'</h2><p class="lead">'+p.lead+'</p></div><dl class="meta">'+p.meta.map(function(m){return '<div><dt>'+m[0]+'</dt><dd>'+m[1]+'</dd></div>'}).join('')+'</dl></div>'+
+ '<div class="par">'+p.par.map(function(x){return '<div><b>'+x[0]+'</b><ul>'+x[1].map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'+widget(p)+
+ '<div class="gal">'+p.gal.map(function(g){return '<figure class="'+(g[2]||'')+'"><img src="'+I(g[0])+'" alt="'+g[1]+'"><figcaption>'+g[1]+'</figcaption></figure>'}).join('')+'</div><p class="src">'+p.src+'</p></div>';
+ caseEl.classList.add('on');document.body.classList.add('lock');panel.scrollTop=0;
+ setTimeout(function(){panel.querySelectorAll('.race i').forEach(function(i){i.style.width=i.dataset.w+'%'});var gc=document.getElementById('gc');if(gc)gc.style.strokeDashoffset=377*0.2;panel.querySelectorAll('.tl div').forEach(function(d,i){setTimeout(function(){d.classList.add('on')},300+i*380)});var tm=document.getElementById('term');if(tm)typeLog(tm)},650)}
+function closeCase(){caseEl.classList.remove('on');document.body.classList.remove('lock')}
+document.addEventListener('click',function(e){var o=e.target.closest('.tc[data-open]');if(o){openCase(o.dataset.open);return}if(e.target.closest('[data-close]')){closeCase();return}var f=e.target.closest('.gal figure');if(f){var lb=document.getElementById('lb');lb.querySelector('img').src=f.querySelector('img').src;lb.style.display='flex';return}if(e.target.closest('#lb'))document.getElementById('lb').style.display='none'});
+addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
+</script>
+</body>
+</html>
