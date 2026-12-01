@@ -133,6 +133,53 @@ body.lock{overflow:hidden}
 .e-row span{font:800 15px/1.35 Pretendard;letter-spacing:-.02em}
 .e-row i{font-style:normal;font-size:12px;color:#7a7468}
 .e-note{font-size:11.5px;color:#9a917f;margin-top:26px;line-height:1.7}
+/* ===== forge stage ===== */
+.e-forge{position:absolute;inset:0;z-index:5;pointer-events:none}
+.e-man{position:absolute;opacity:0;transition:opacity .35s;pointer-events:none;cursor:pointer}
+.e-man img{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0}
+.e-man img.on{opacity:1}
+.forging .e-man{opacity:1;pointer-events:auto}
+.forging .e-walker{opacity:0!important;transition:opacity .2s}
+.garden-ready .e-man img.on{animation:toolglow 2.4s ease-in-out infinite}
+.e-man .tag,.e-tool .tag{position:absolute;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:800 12px Pretendard;color:#2a1405;background:#ffe2b8;padding:5px 10px;border-radius:14px;box-shadow:0 0 14px rgba(255,150,60,.6);opacity:0;transition:opacity .5s .3s}
+.e-tool .tag{left:50%;transform:translateX(-50%) rotate(calc(-1 * var(--r,0deg)))}
+.e-man .tag em,.e-tool .tag em{font-style:normal;font:700 10px 'JetBrains Mono',monospace;color:#c2410c;margin-left:5px}
+.garden-ready .e-man .tag,.e-tool.in .tag{opacity:1}
+.e-man.seen .tag:after,.e-tool.seen .tag:after{content:" ✓";color:#15803d}
+.e-hot{position:absolute;height:12px;border-radius:6px;background:linear-gradient(90deg,#ff5a1f,#ffd166,#ff7a1a);box-shadow:0 0 18px 6px rgba(255,120,30,.75),0 0 46px 14px rgba(255,90,20,.35);opacity:0;transition:opacity .6s;z-index:2}
+.forging .e-hot{opacity:1}
+.e-hot.flash{animation:hotflash .5s ease-out}
+@keyframes hotflash{0%{filter:brightness(2.2);box-shadow:0 0 30px 14px rgba(255,220,120,.95),0 0 90px 30px rgba(255,120,30,.6)}100%{filter:none}}
+#sparks{position:absolute;left:0;top:0;z-index:8;pointer-events:none}
+.thud{animation:thud .18s ease-out}
+@keyframes thud{0%{transform:translateY(0)}40%{transform:translateY(3px)}100%{transform:none}}
+.e-tool{position:absolute;border:0;background:none;padding:0;cursor:pointer;opacity:0;transform:translateY(18px) rotate(var(--r,0deg)) scale(.6);transition:opacity .5s,transform .8s cubic-bezier(.2,1.4,.3,1);pointer-events:none}
+.e-tool.in{opacity:1;transform:rotate(var(--r,0deg));pointer-events:auto}
+.e-tool img{height:100%;width:auto;display:block;animation:toolglow 2.4s ease-in-out infinite;transition:transform .3s}
+.e-tool:hover img{transform:scale(1.08) translateY(-3px);animation-duration:.8s}
+.e-tool.seen img{animation:none;filter:drop-shadow(0 0 3px rgba(255,170,80,.7))}
+@keyframes toolglow{0%,100%{filter:drop-shadow(0 0 2px #ffd28a) drop-shadow(0 0 8px rgba(255,140,40,.85)) drop-shadow(0 0 18px rgba(255,100,20,.45))}50%{filter:drop-shadow(0 0 3px #fff1c9) drop-shadow(0 0 14px rgba(255,170,60,1)) drop-shadow(0 0 30px rgba(255,110,20,.7))}}
+.e-deco{position:absolute;width:auto;opacity:0;transition:opacity 1s;transform:rotate(var(--r,0deg));pointer-events:none}
+.color .e-deco{opacity:.92}
+.color .e-slogan .hl{background:linear-gradient(90deg,#ffe066,#ff9f43,#ff4d4d,#ffe066)!important;background-size:200% 100%!important;-webkit-background-clip:text!important;background-clip:text!important}
+.color .e-slogan{text-shadow:0 3px 18px rgba(60,10,0,.7),0 1px 2px rgba(0,0,0,.5)!important}
+.color .e-tb nav a.on{background:#c2410c!important}
+/* ember card */
+.e-card{background:#1d1411!important;color:#f3e6da;border:1px solid rgba(255,140,60,.55);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(255,110,30,.25)!important}
+.e-card .x{background:#3a2620!important;color:#ffd9b8}
+.e-card .ico{background:radial-gradient(circle,#ffe7b0,#ffb15c 55%,#ff7a1a)!important;box-shadow:0 0 0 6px rgba(255,150,60,.25),0 0 30px rgba(255,120,30,.6)!important}
+.e-card .mt{color:#ffad5e!important}
+.e-card .mp{color:#d6b59a!important}
+.e-card .ld{color:#e0cfc2!important}
+.e-card li:before{background:#ff8a3d!important}
+.e-card dl{color:#bfa898!important}.e-card dl b{color:#fff!important}
+.e-card .ac a{background:#ff7a1a!important;color:#1d1006!important}
+.e-card .ac a.g{background:#3a2620!important;color:#ffd9b8!important}
+.e-card .tw img{background:#f4f1ea}
+.e-row img{object-fit:contain!important;object-position:left center}
+.e-card .ico img{object-fit:contain!important}
+@media(max-width:860px){.e-man .tag,.e-tool .tag{font-size:10.5px;padding:3px 8px}.e-deco{display:none}}
+
 /* case drawer */
 .case{position:fixed;inset:0;z-index:150;pointer-events:none}
 .case .bg{position:absolute;inset:0;background:rgba(10,10,10,.55);opacity:0;transition:opacity .4s}
@@ -203,26 +250,27 @@ body.lock{overflow:hidden}
 </head>
 <body>
 <section class="e-stage" id="stage">
- <div class="e-garden" id="garden"><img src="assets/garden.jpg" alt="사과나무가 있는 동산"></div>
+ <div class="e-garden" id="garden"><img src="assets/forge.jpg" alt="불이 타오르는 대장간"></div>
  <div class="e-paper"></div>
  <div class="e-ground" id="ground"></div>
  <div id="ghosts"></div>
  <div class="e-walker" id="walker"></div>
+ <div class="e-forge" id="forge"><div class="e-hot" id="hot"></div><div class="e-man" id="man" role="button" aria-label="최성민 프로필"></div><canvas id="sparks"></canvas></div>
  <div class="e-year" id="year"><small>EVOLUTION</small><b id="yrN">2018</b><i id="yrT">당구용품 CENTO 시작</i></div>
  <div class="e-slogan" id="slogan"><h1 id="sloganH"></h1><small>PRODUCTS EVOLVE, JUST LIKE WE DID.</small></div>
  <div class="e-icons" id="icons"></div>
  <header class="e-tb"><a class="bn" href="#">CHOI SUNGMIN <em>· EVOLUTION</em></a>
   <nav><a href="../">v1 쇼룸</a><a href="../v2/">v2 트랜스포머</a><a href="../v3/">v3 퍼즐</a><a href="../v4/">v4 기프트</a><a class="on" href="./">v5 에볼루션</a><a href="../v6/">v6 로드스터</a><a href="../choi_sungmin_portfolio_2026.pdf" target="_blank">PDF</a></nav></header>
- <div class="e-hud"><span class="e-pill" id="pill">✨ 빛나는 아이콘을 눌러 경력을 열어 보세요 · <b id="cnt">0</b> / 8</span><button class="e-btn e-replay" id="replay">↺<span class="rt"> 진화 다시 보기</span></button></div>
+ <div class="e-hud"><span class="e-pill" id="pill">🔥 빛나는 도구를 눌러 경력을 단련해 보세요 · <b id="cnt">0</b> / 8</span><button class="e-btn e-replay" id="replay">↺<span class="rt"> 진화 다시 보기</span></button></div>
  <button class="e-btn e-skip" id="skip">SKIP ›</button>
  <a class="e-down" href="#log">SCROLL ↓ 이력 전체 · 모든 에디션</a>
 </section>
 
 <section class="e-log" id="log"><div class="w">
  <small>EVOLUTION LOG · 2018 → 2026</small>
- <h2>풀 한 포기에서 사과나무까지,<br>8개의 아이콘에 담은 이력</h2>
+ <h2>첫 망치질에서 완성품까지,<br>8개의 도구에 담은 이력</h2>
  <div class="e-rows" id="rows"></div>
- <p class="e-note">각 로고·브랜드명은 해당 회사의 상표이며 협업·납품·입점 이력을 나타내기 위해 표시했습니다. 진화 실루엣·동산 배경·아이콘은 AI로 생성한 이미지입니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
+ <p class="e-note">각 로고·브랜드명은 해당 회사의 상표이며 협업·납품·입점 이력을 나타내기 위해 표시했습니다. 진화 실루엣·대장간 배경·도구 실루엣은 AI로 생성한 이미지입니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
 </div></section>
 
 <div class="e-dim" id="dim"></div>
@@ -316,41 +364,54 @@ function closeCase(){caseEl.classList.remove('on');document.body.classList.remov
 
 // ===== data =====
 var STAGES=[['2018','당구용품 CENTO 시작'],['2018–22','CENTO 라인업 70여 종'],['2022','오토앤 · 완성차 브랜드 굿즈'],['2023','제네시스 · 현대컬렉션'],['2026','구강케어 · 올리브영 US']];
-var EVOH=[299,474,583,652,692],EVOW=[286,284,310,315,348];
+var EVOH=[299,474,583,652,692],EVOW=[286,284,310,315,348],EVO5LEG=156;
+var FR={w:1160,h:731,leg:520,body:616,hx:250,hy:226};
 var IC=[
- {k:'grass',n:'풀',yr:'2018 – 2022',co:'와우플랫폼유니버스 · 빌리보드',mp:'모든 진화는 풀 한 포기에서 시작됩니다',open:'cento',img:'c_cue2',d:[36,78],m:[20,57]},
- {k:'tree',n:'사과나무',yr:'2022 – 2026',co:'오토앤',mp:'뿌리를 내리고 가지를 뻗은 시기',open:'genesis',img:'g_wallets',d:[71,24],m:[84,17]},
- {k:'apple',n:'사과',yr:'2023',co:'오토앤',mp:'열매가 될 품목을 고르는 일',open:'hcol',img:'hc_wine_leather',d:[90,42],m:[78,36]},
- {k:'flower',n:'꽃',yr:'2023',co:'오토앤 · 현대자동차 리스타일',mp:'버려진 소재에서 피어난 꽃',open:'restyle',img:'rs_201',d:[13,80],m:[78,57]},
- {k:'sun',n:'해',yr:'2026 – 현재',co:'라이브오랄스',mp:'매일 쓰는 생활필수품을 비추는 일',open:'oral',img:'p_tooth',d:[8,20],m:[16,15]},
- {k:'bird',n:'새',yr:'2026',co:'라이브오랄스',mp:'국경을 넘어 날아간 상품',h:'치아미백제 · 올리브영 US 입점 6 SKU',open:'oy',img:'p_gel',d:[44,42],m:[22,36]},
- {k:'cloud',n:'구름',yr:'2026 – 현재',co:'라이브오랄스',mp:'반복 업무는 구름(시스템)에게, 판단은 사람에게',open:'ai',img:'ai_home',d:[27,26],m:[50,14]},
- {k:'person',n:'사람',yr:'2018 – 현재',co:'최성민 · 상품기획자',mp:'진화의 끝에 선 사람',open:null,img:null,d:[59,58],m:[50,46]}
+ {k:'hammer',n:'망치',yr:'2018 – 2022',co:'와우플랫폼유니버스 · 빌리보드',mp:'모든 상품은 첫 망치질에서 시작됩니다',open:'cento',img:'c_cue2',d:[31,47,.15,-20],m:[7,29,.08,-20]},
+ {k:'anvil',n:'모루',yr:'2022 – 2026',co:'오토앤',mp:'두드려 모양을 잡는 받침, 기획의 기준',open:'genesis',img:'g_wallets'},
+ {k:'tongs',n:'집게',yr:'2023',co:'오토앤',mp:'뜨거운 후보 중 쓸 것만 집어 고르는 일',open:'hcol',img:'hc_wine_leather',d:[77,66,.17,12],m:[46,22,.10,8]},
+ {k:'bucket',n:'담금질 통',yr:'2023',co:'오토앤 · 현대자동차 리스타일',mp:'담금질처럼, 버려진 소재를 다시 단단하게',open:'restyle',img:'rs_201',d:[89,95,.16,0],m:[79,47,.07,0]},
+ {k:'grind',n:'숫돌',yr:'2026',co:'라이브오랄스',mp:'마지막까지 갈고 다듬어 국경을 넘다',h:'치아미백제 · 올리브영 US 입점 6 SKU',open:'oy',img:'p_gel',d:[14,93,.22,0],m:[4,57,.08,0]},
+ {k:'file',n:'줄·끌',yr:'2026 – 현재',co:'라이브오랄스',mp:'줄질처럼 세밀하게, 허가증 기준으로 검수',open:'oral',img:'p_tooth',d:[13,58,.13,0],m:[76,23,.08,0]},
+ {k:'bellows',n:'풀무',yr:'2026 – 현재',co:'라이브오랄스',mp:'바람을 불어넣어 불을 키우는 일, 자동화',open:'ai',img:'ai_home',d:[86,61,.10,-8],m:[72,61,.06,-8]},
+ {k:'person',n:'사람',yr:'2018 – 현재',co:'최성민 · 상품기획자',mp:'진화의 끝에서, 도구를 든 사람',open:null,img:null}
 ];
-var PROFILE={h:'상품기획자 최성민, 7년 10개월의 진화',ld:'스포츠 용품에서 시작해 완성차 브랜드 굿즈, 구강케어와 해외 입점까지. 기획에서 제작·입점까지 한 흐름으로 연결해 온 상품기획자입니다.',li:['2018–2022 와우플랫폼유니버스·빌리보드 · PBA 공식 기어 CENTO 라인업 70여 종','2022–2026 오토앤 · 제네시스·현대 브랜드 굿즈 제안·제작','2026–현재 라이브오랄스 · 구강케어 신제품 PM, 올리브영 US 입점, AI 업무 자동화'],dl:[['메일','smsmart91@gmail.com'],['전화','010-5590-8597']]};
+var DECO={d:[45.2,40,.07,0],m:[52,20,.05,0]};
+var PROFILE={h:'상품기획자 최성민, 7년 10개월의 진화',ld:'스포츠 용품에서 시작해 완성차 브랜드 굿즈, 구강케어와 해외 입점까지. 도구를 들고 직접 두드려 만들어 온 상품기획자입니다.',li:['2018–2022 와우플랫폼유니버스·빌리보드 · PBA 공식 기어 CENTO 라인업 70여 종','2022–2026 오토앤 · 제네시스·현대 브랜드 굿즈 제안·제작','2026–현재 라이브오랄스 · 구강케어 신제품 PM, 올리브영 US 입점, AI 업무 자동화'],dl:[['메일','smsmart91@gmail.com'],['전화','010-5590-8597']]};
 function PP(id){return P.filter(function(x){return x.id===id})[0]}
+function icoSrc(c){return c.k==='person'?'assets/t_man.png':'assets/t_'+c.k+'.png'}
+
+// ===== elements =====
+var stage=document.getElementById('stage'),walker=document.getElementById('walker'),ghostsEl=document.getElementById('ghosts'),garden=document.getElementById('garden'),iconsEl=document.getElementById('icons');
+var man=document.getElementById('man'),hot=document.getElementById('hot'),spk=document.getElementById('sparks'),sx=spk.getContext('2d');
+var Wd,Ht,GY,U,U2,X0,X1,mob,LEGX,STRIKE=[0,0];
+EVOH.forEach(function(h,i){var im=new Image();im.src='assets/evo'+(i+1)+'.png';im.alt='';walker.appendChild(im)});
+[1,2,3].forEach(function(i){var im=new Image();im.src='assets/forge'+i+'.png';im.alt='';if(i===1)im.className='on';man.appendChild(im)});
+man.insertAdjacentHTML('beforeend','<span class="tag">사람<em>ME</em></span>');
+IC.forEach(function(c,i){if(c.k==='person'){man.dataset.i=i;man.onclick=function(){openCard(i)};return}
+ var b=document.createElement('button');b.className='e-tool '+c.k;b.id='ic_'+c.k;b.innerHTML='<img src="assets/t_'+c.k+'.png" alt="'+c.n+'"><span class="tag">'+c.n+'<em>'+c.yr.split(' ')[0]+'</em></span>';b.onclick=function(){strike(true);openCard(i)};iconsEl.appendChild(b)});
+var deco=document.createElement('img');deco.src='assets/t_shoe.png';deco.className='e-deco';deco.alt='';iconsEl.appendChild(deco);
 
 // ===== layout =====
-var stage=document.getElementById('stage'),walker=document.getElementById('walker'),ghostsEl=document.getElementById('ghosts'),garden=document.getElementById('garden'),iconsEl=document.getElementById('icons');
-var Wd,Ht,GY,U,X0,X1,mob;
-EVOH.forEach(function(h,i){var im=new Image();im.src='assets/evo'+(i+1)+'.png';im.alt='';walker.appendChild(im)});
-function layout(){Wd=stage.clientWidth;Ht=stage.clientHeight;mob=Wd<860;GY=Ht*(mob?.72:.83);U=(Ht*(mob?.30:.47))/692;
- X0=-EVOW[0]*U-20;X1=mob?Wd*.58:Wd*.70;
+function place(el,p){var h=p[2]*Ht;el.style.height=h+'px';el.style.left=(p[0]/100*Wd)+'px';el.style.top=(p[1]/100*Ht-h)+'px';el.style.setProperty('--r',(p[3]||0)+'deg')}
+function layout(){Wd=stage.clientWidth;Ht=stage.clientHeight;mob=Wd<860;GY=Ht*(mob?.74:.86);U=(Ht*(mob?.30:.46))/692;U2=(Ht*(mob?.30:.46))/FR.body;
+ X0=-EVOW[0]*U-20;X1=mob?Wd*.24:Wd*.55;
  [].forEach.call(walker.children,function(im,i){im.style.height=(EVOH[i]*U)+'px'});
  document.getElementById('ground').style.top=(GY+2)+'px';
- // garden cover box (keep icon coords anchored to the painting)
  var r=1672/941,bw,bh;if(Wd/Ht>r){bw=Wd;bh=Wd/r}else{bh=Ht;bw=Ht*r}
- var ox=mob?-(bw-Wd)*0.72:-(bw-Wd)/2,oy=-(bh-Ht)/2;garden.style.width=bw+'px';garden.style.height=bh+'px';garden.style.transform='translate('+ox+'px,'+oy+'px)';
- IC.forEach(function(c){var el=document.getElementById('ic_'+c.k);if(!el)return;var p=mob?c.m:c.d;el.style.left=p[0]+'%';el.style.top=p[1]+'%'});
+ var ox=mob?-(bw-Wd)*0.62:-(bw-Wd)/2,oy=-(bh-Ht)/2;garden.style.width=bw+'px';garden.style.height=bh+'px';garden.style.transform='translate('+ox+'px,'+oy+'px)';
+ LEGX=X1+EVO5LEG*U;var mw=FR.w*U2,mh=FR.h*U2;man.style.width=mw+'px';man.style.height=mh+'px';man.style.left=(LEGX-FR.leg*U2)+'px';man.style.top=(GY-mh)+'px';
+ man.querySelector('.tag').style.left=(FR.leg*U2)+'px';
+ STRIKE=[LEGX+FR.hx*U2,GY-FR.hy*U2];var av=document.getElementById('ic_anvil'),ah=FR.hy*U2,aw=ah*420/226;
+ av.style.height=ah+'px';av.style.left=(STRIKE[0]-aw*.42)+'px';av.style.top=(GY-ah)+'px';av.style.setProperty('--r','0deg');
+ hot.style.left=(STRIKE[0]-aw*.2)+'px';hot.style.top=(STRIKE[1]-6)+'px';hot.style.width=(aw*.36)+'px';
+ IC.forEach(function(c){if(!c.d)return;place(document.getElementById('ic_'+c.k),mob?c.m:c.d)});place(deco,mob?DECO.m:DECO.d);
+ spk.width=Wd*devicePixelRatio;spk.height=Ht*devicePixelRatio;spk.style.width=Wd+'px';spk.style.height=Ht+'px';
  if(!running)placeWalker(1,0)}
 // ===== slogan chars =====
 (function(){var L1='인간이 진화했듯,',L2='상품도 진화합니다.',i=0;function w(s){var out='';for(var k=0;k<s.length;k++){var ch=s[k],hl=(s.substr(k,2)==='진화'||(k>0&&s.substr(k-1,2)==='진화'));out+=ch===' '?'<span class="sp"></span>':'<span class="ch'+(hl?' hl':'')+'" style="--i:'+(i++)+'">'+ch+'</span>'}return out}
  document.getElementById('sloganH').innerHTML=w(L1)+'<br>'+w(L2)})();
-// ===== icons =====
-IC.forEach(function(c,i){var b=document.createElement('button');b.className='e-ic '+c.k;b.id='ic_'+c.k;b.style.setProperty('--s',(c.k==='person'||c.k==='tree'?110:96)+'px');
- b.innerHTML='<span class="halo"></span><span class="pulse"></span><span class="ring"></span><span class="disc"></span><img src="assets/i_'+c.k+'.webp" alt="'+c.n+'"><span class="tag">'+c.n+'<em>'+(c.k==='person'?'ME':c.yr.split(' ')[0])+'</em></span>';
- b.onclick=function(){openCard(i)};iconsEl.appendChild(b)});
-document.getElementById('rows').innerHTML=IC.map(function(c,i){var p=c.open?PP(c.open):null;return '<button class="e-row" data-i="'+i+'"><img src="assets/i_'+c.k+'.webp" alt=""><b>'+c.n+' · '+c.yr+'</b><span>'+(p?(c.h||p.name):PROFILE.h)+'</span><i>'+c.co+'</i></button>'}).join('');
+document.getElementById('rows').innerHTML=IC.map(function(c,i){var p=c.open?PP(c.open):null;return '<button class="e-row" data-i="'+i+'"><img src="'+icoSrc(c)+'" alt=""><b>'+c.n+' · '+c.yr+'</b><span>'+(p?(c.h||p.name):PROFILE.h)+'</span><i>'+c.co+'</i></button>'}).join('');
 document.getElementById('rows').addEventListener('click',function(e){var r=e.target.closest('.e-row');if(r)openCard(+r.dataset.i)});
 
 // ===== walk animation =====
@@ -358,8 +419,7 @@ var running=false,t0=0,raf=0,lastSt=-1,timers=[];
 function placeWalker(p,t){var st=Math.min(4,Math.floor(p*5));var x=X0+(X1-X0)*p,h=EVOH[st]*U;
  var bob=running?-Math.abs(Math.sin(t/230))*h*.022:0,sk=running?Math.sin(t/230)*2.2:0;
  walker.style.transform='translate('+x+'px,'+(GY+bob)+'px) skewX('+sk+'deg)';
- [].forEach.call(walker.children,function(im,i){im.classList.toggle('on',i===st)});
- return {st:st,x:x}}
+ [].forEach.call(walker.children,function(im,i){im.classList.toggle('on',i===st)});return {st:st,x:x}}
 function dropGhost(st,x){var g=document.createElement('div');g.className='e-ghost';g.style.transform='translate('+x+'px,'+GY+'px)';
  g.innerHTML='<img src="assets/evo'+(st+1)+'.png" style="height:'+(EVOH[st]*U)+'px" alt=""><span class="e-lab" style="left:'+(EVOW[st]*U/2)+'px">'+STAGES[st][0]+'</span>';ghostsEl.appendChild(g)}
 var WALK=8200;
@@ -367,29 +427,43 @@ function frame(now){if(!t0)t0=now;var t=now-t0,p=Math.min(1,t/WALK);var r=placeW
  if(r.st!==lastSt){if(lastSt>=0)dropGhost(lastSt,X0+(X1-X0)*(lastSt+1)/5-EVOW[lastSt]*U*0.15);lastSt=r.st;document.getElementById('yrN').textContent=STAGES[r.st][0];document.getElementById('yrT').textContent=STAGES[r.st][1]}
  if(p<1){raf=requestAnimationFrame(frame)}else{running=false;placeWalker(1,0);afterWalk()}}
 function T(ms,fn){timers.push(setTimeout(fn,ms))}
-function afterWalk(){document.getElementById('slogan').classList.add('show');T(2700,toColor)}
-function toColor(){stage.classList.add('color');T(1500,function(){IC.forEach(function(c,i){T(i*170,function(){document.getElementById('ic_'+c.k).classList.add('in')})});T(IC.length*170+300,function(){stage.classList.add('garden-ready')})})}
-function start(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);ghostsEl.innerHTML='';stage.classList.remove('color','garden-ready');document.getElementById('slogan').classList.remove('show');
- document.querySelectorAll('.e-ic').forEach(function(b){b.classList.remove('in')});lastSt=-1;t0=0;running=true;layout();raf=requestAnimationFrame(frame)}
+function afterWalk(){document.getElementById('slogan').classList.add('show');T(2600,toColor)}
+// ===== forge sequence =====
+var hamTimer=0;
+function setFrame(n){[].forEach.call(man.querySelectorAll('img'),function(im,i){im.classList.toggle('on',i===n)})}
+function strike(extra){if(!stage.classList.contains('forging'))return;setFrame(1);setTimeout(function(){setFrame(2);burst(extra?70:34);hot.classList.remove('flash');void hot.offsetWidth;hot.classList.add('flash');stage.classList.remove('thud');void stage.offsetWidth;stage.classList.add('thud')},110);setTimeout(function(){setFrame(0)},extra?520:640)}
+function hammerLoop(){clearInterval(hamTimer);hamTimer=setInterval(function(){if(!document.hidden)strike(false)},2300)}
+function toColor(){stage.classList.add('color');
+ T(1300,function(){stage.classList.add('forging');setFrame(0);T(500,function(){strike(false);hammerLoop()})});
+ T(1900,function(){var els=[].slice.call(iconsEl.querySelectorAll('.e-tool'));els.forEach(function(el,i){T(i*170,function(){el.classList.add('in')})});T(els.length*170+300,function(){stage.classList.add('garden-ready')})})}
+function start(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);clearInterval(hamTimer);ghostsEl.innerHTML='';stage.classList.remove('color','garden-ready','forging');document.getElementById('slogan').classList.remove('show');
+ iconsEl.querySelectorAll('.e-tool').forEach(function(b){b.classList.remove('in')});lastSt=-1;t0=0;running=true;layout();raf=requestAnimationFrame(frame)}
 function skip(){if(stage.classList.contains('garden-ready'))return;timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false;placeWalker(1,0);
  document.getElementById('slogan').classList.add('show');toColor()}
 document.getElementById('skip').onclick=skip;document.getElementById('replay').onclick=function(){scrollTo({top:0,behavior:'smooth'});start()};
 addEventListener('resize',function(){layout()});
+// ===== sparks =====
+var sp=[],spRaf=0;
+function burst(n){for(var i=0;i<n;i++){var a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.3,v=2+Math.random()*7;sp.push({x:STRIKE[0]+(Math.random()-.5)*10,y:STRIKE[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:30+Math.random()*35,s:1+Math.random()*2.2})}if(!spRaf)spRaf=requestAnimationFrame(spLoop)}
+function spLoop(){var d=devicePixelRatio;sx.clearRect(0,0,spk.width,spk.height);sx.globalCompositeOperation='lighter';
+ sp=sp.filter(function(p){return p.l<p.m});sp.forEach(function(p){p.l++;var px=p.x,py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.98;var k=1-p.l/p.m;
+  sx.strokeStyle='rgba(255,'+(170+Math.round(80*k))+','+Math.round(60*k)+','+k+')';sx.lineWidth=p.s*d;sx.beginPath();sx.moveTo(px*d,py*d);sx.lineTo(p.x*d,p.y*d);sx.stroke()});
+ sx.globalCompositeOperation='source-over';spRaf=sp.length?requestAnimationFrame(spLoop):0;if(!spRaf)sx.clearRect(0,0,spk.width,spk.height)}
 
 // ===== card =====
 var seen={},card=document.getElementById('card'),dim=document.getElementById('dim'),curI=-1;
-function openCard(i){var c=IC[i];curI=i;seen[c.k]=1;var el=document.getElementById('ic_'+c.k);if(el)el.classList.add('seen');
- var n=Object.keys(seen).length;document.getElementById('cnt').textContent=n;if(n===8)document.getElementById('pill').innerHTML='🎉 8개 경력을 모두 찾았습니다 · <b>8</b> / 8';
+function openCard(i){var c=IC[i];curI=i;seen[c.k]=1;var el=c.k==='person'?man:document.getElementById('ic_'+c.k);if(el)el.classList.add('seen');
+ var n=Object.keys(seen).length;document.getElementById('cnt').textContent=n;if(n===8)document.getElementById('pill').innerHTML='🔥 8개 도구로 모든 경력을 단련했습니다 · <b>8</b> / 8';
  var h,ld,li,dl,img,ac;
  if(!c.open){h=PROFILE.h;ld=PROFILE.ld;li=PROFILE.li;dl=PROFILE.dl;img=null;ac='<a href="mailto:smsmart91@gmail.com">메일 보내기 ↗</a><a class="g" href="../choi_sungmin_portfolio_2026.pdf" target="_blank">포트폴리오 PDF ↗</a><a class="g" href="#csm-editions" data-x>모든 에디션 보기 ↓</a>'}
- else{var p=PP(c.open);h=c.h||p.name;ld=p.lead;var rs=p.par.filter(function(x){return /RESULT|TEST/.test(x[0])})[0]||p.par[p.par.length-1];li=rs[1];dl=p.meta.slice(0,2);img=c.img||p.img;ac='<a data-case="'+c.open+'">케이스 자세히 보기 ↗</a><a class="g" data-next>다음 아이콘 →</a>'}
- card.innerHTML='<button class="x" data-x>✕</button><div class="hd"><div class="ico"><img src="assets/i_'+c.k+'.webp" alt=""></div><div><div class="mt">'+c.n.toUpperCase()+' · '+c.yr+' · '+c.co+'</div><div class="mp">“'+c.mp+'”</div><h2>'+h+'</h2></div></div><p class="ld">'+ld+'</p>'+
+ else{var p=PP(c.open);h=c.h||p.name;ld=p.lead;var rs=p.par.filter(function(x){return /RESULT|TEST/.test(x[0])})[0]||p.par[p.par.length-1];li=rs[1];dl=p.meta.slice(0,2);img=c.img||p.img;ac='<a data-case="'+c.open+'">케이스 자세히 보기 ↗</a><a class="g" data-next>다음 도구 →</a>'}
+ card.innerHTML='<button class="x" data-x>✕</button><div class="hd"><div class="ico"><img src="'+icoSrc(c)+'" alt=""></div><div><div class="mt">'+c.n+' · '+c.yr+' · '+c.co+'</div><div class="mp">“'+c.mp+'”</div><h2>'+h+'</h2></div></div><p class="ld">'+ld+'</p>'+
   '<div class="tw" style="'+(img?'':'grid-template-columns:1fr')+'">'+(img?'<img src="'+I(img)+'" alt="">':'')+'<div><ul>'+li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><dl>'+dl.map(function(d){return '<div><b>'+d[0]+'</b>'+d[1]+'</div>'}).join('')+'</dl></div></div><div class="ac">'+ac+'</div>';
  card.scrollTop=0;card.classList.add('on');dim.classList.add('on')}
 function closeCard(){card.classList.remove('on');dim.classList.remove('on')}
 dim.onclick=closeCard;
 card.addEventListener('click',function(e){if(e.target.closest('[data-x]')){closeCard();return}
- if(e.target.closest('[data-next]')){var j=-1;for(var k=1;k<=8;k++){var q=(curI+k)%8;if(!seen[IC[q].k]){j=q;break}}if(j<0)j=(curI+1)%8;openCard(j);return}
+ if(e.target.closest('[data-next]')){var j=-1;for(var k=1;k<=8;k++){var q=(curI+k)%8;if(!seen[IC[q].k]){j=q;break}}if(j<0)j=(curI+1)%8;if(IC[j].k!=='person')strike(true);openCard(j);return}
  var a=e.target.closest('[data-case]');if(a){openCase(a.dataset.case)}});
 document.addEventListener('click',function(e){if(e.target.closest('[data-close]')){closeCase();return}var f=e.target.closest('.gal figure');if(f){var lb=document.getElementById('lb');lb.querySelector('img').src=f.querySelector('img').src;lb.style.display='flex';return}if(e.target.closest('#lb'))document.getElementById('lb').style.display='none'});
 addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.getElementById('lb');if(lb.style.display==='flex'){lb.style.display='none';return}if(document.getElementById('case').classList.contains('on')){closeCase();return}closeCard()}});
