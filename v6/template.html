@@ -199,7 +199,7 @@ body.lock{overflow:hidden}
 .r-yt .ret em{font:800 15px 'JetBrains Mono',monospace;font-style:normal;color:#43e0e0;letter-spacing:.04em}
 .r-yt .cut.go{animation:ytcut .7s ease-out forwards}
 @keyframes ytcut{0%,55%{opacity:1}100%{opacity:0}}
-.r-yt .fr{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 0 1px rgba(67,224,224,.35),0 0 80px rgba(67,224,224,.25)}
+.r-yt .fr{position:absolute;top:0;bottom:0;left:0;overflow:hidden}
 .r-yt iframe{position:absolute;left:0;border:0;pointer-events:none}
 .r-yt .side{position:absolute;top:50%;transform:translateY(-50%);font:900 clamp(40px,7vw,120px)/.9 Pretendard;letter-spacing:-.05em;color:rgba(67,224,224,.08);white-space:nowrap}
 .r-yt .side.l{right:calc(50% + var(--fw,350px)/2 + 30px);text-align:right}.r-yt .side.r{left:calc(50% + var(--fw,350px)/2 + 30px)}
@@ -220,8 +220,8 @@ body.lock{overflow:hidden}
 <section class="r-hero" id="hero">
  <video class="r-vid" id="va" src="assets/intro_a.mp4" muted playsinline preload="auto"></video>
  <video class="r-vid" id="vb" src="assets/intro_b.mp4" muted playsinline preload="auto"></video>
- <div class="r-yt" id="ytw"><span class="side l">THINK</span><div class="fr" id="ytfr"><div id="ytp"></div><i class="blk" id="ytblk"></i><i class="hid" id="ythid"></i></div><span class="side r">360°</span></div>
- <div class="r-ytc">영상: YouTube <a href="https://www.youtube.com/shorts/AATNh3qm29Q" target="_blank" rel="noopener">테모TV 「테슬라 로드스터 공개」</a> · 공식 임베드 2배속 재생</div>
+ <div class="r-yt" id="ytw"><div class="fr" id="ytfr"><div id="ytp"></div><i class="blk" id="ytblk"></i></div></div>
+ <div class="r-ytc">영상: YouTube <a href="https://www.youtube.com/watch?v=7p5LxFdc-Qg" target="_blank" rel="noopener">Tesla 공식 채널 「The Ramp | Roadster」</a> · 공식 임베드 2배속 재생</div>
  <div class="r-car" id="car"><div class="float" id="carf"><img src="assets/car_side_l.jpg" alt="추진 노즐로 공중에 뜬 로드스터(앞이 왼쪽), 바퀴 휠캡에 브랜드 엠블럼"></div></div>
  <div class="r-shade"></div>
  <div class="r-bar t"></div><div class="r-bar b"></div>
@@ -247,7 +247,7 @@ body.lock{overflow:hidden}
   <p class="w-ld smk">지금은 구강케어 브랜드에서 신제품을 맡고, 반복 업무를 시스템으로 바꾸는 일을 함께 하고 있습니다.</p>
   <div class="eng2 smk"><button data-case="oral"><b>ORAL CARE · 2026</b><span>구강케어 신제품 PM 9개 라인</span><i>제조사 발굴부터 양산 감리, 허가·표시사항까지 신제품을 책임집니다.</i></button><button data-case="ai"><b>AI WORKFLOW · 2026</b><span>AI로 일하는 상품기획</span><i>사내 업무 자동화 21건, AI 업무 포털 77개 기능을 직접 만들었습니다.</i></button></div>
  </div></div>
- <p class="w-note">각 로고는 해당 브랜드의 상표이며 협업·납품·입점 이력을 나타내기 위해 휠캡 엠블럼으로 표시했습니다. 도입부 영상은 YouTube 테모TV 쇼츠 「테슬라 로드스터 공개」를 YouTube 공식 플레이어로 임베드해 일부 구간을 2배속 재생한 것으로 본인 작업물이 아닙니다(재생이 안 되면 Pexels 무료 영상 @themoonrunnerrs로 대체). 공중에 뜬 로드스터 이미지는 AI로 생성했습니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
+ <p class="w-note">각 로고는 해당 브랜드의 상표이며 협업·납품·입점 이력을 나타내기 위해 휠캡 엠블럼으로 표시했습니다. 도입부 영상은 YouTube Tesla 공식 채널 「The Ramp | Roadster」를 YouTube 공식 플레이어로 임베드해 일부 구간을 2배속 재생한 것으로 본인 작업물이 아닙니다(재생이 안 되면 Pexels 무료 영상 @themoonrunnerrs로 대체). 공중에 뜬 로드스터 이미지는 AI로 생성했습니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
 </section>
 
 <canvas id="smoke"></canvas>
@@ -422,32 +422,33 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-case
 addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
 // start film when video can play (fallback to finale if autoplay blocked)
 
-// ===== YouTube Shorts intro: one continuous take at 2x (official embed, URL autoplay) =====
-var ytP=null,ytOK=false,ytPlaying=false,ytPoll=0,YTID='AATNh3qm29Q',YST=46.8,SLOW=56.45,TT=56.97;
-var VW=608,VH=1080,VFW=[204,770],VRW=[313,774],VBOX=[128,722,344,798];   // car in the source frame at 57.0s (faces left)
-(function(){var f=document.createElement('iframe');f.id='ytif';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; encrypted-media');f.title='YouTube 테모TV 테슬라 로드스터 공개';
- f.src='https://www.youtube.com/embed/'+YTID+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&start='+YST+'&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+// ===== YouTube intro: Tesla official "The Ramp | Roadster" (16:9), one continuous take =====
+// YouTube shows its title/pause UI only for ~3.7s after playback starts, so the first seconds play hidden behind a title card.
+var ytP=null,ytOK=false,ytPlaying=false,ytPoll=0,ytPlayT=0,YTID='7p5LxFdc-Qg',SLOW=12.25,TT=12.6,HIDE_MS=3900;
+var VW=1280,VH=720,VFW=[538,488],VRW=[650,492],VBOX=[455,440,682,514];   // car in the source frame at 12.6s (faces left)
+(function(){var f=document.createElement('iframe');f.id='ytif';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; encrypted-media');f.title='YouTube Tesla The Ramp | Roadster';
+ f.src='https://www.youtube.com/embed/'+YTID+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&start=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
  document.getElementById('ytp').replaceWith(f)})();
-function ytSize(){var fr=document.getElementById('ytfr'),H=hero.clientHeight,W=hero.clientWidth,crop=.2,ih=H/(1-crop-.06),iw=ih*9/16,fw=Math.min(W,iw);
- fr.style.width=fw+'px';hero.style.setProperty('--fw',fw+'px');var f=document.getElementById('ytif'),lx=(fw-iw)/2;
- if(fw<iw){lx=Math.max(fw-iw,Math.min(0,fw/2-300/VW*iw))}
- f.style.width=iw+'px';f.style.height=ih+'px';f.style.top=(-ih*crop)+'px';f.style.left=lx+'px';
- var hd=iw*.2,hz=document.getElementById('ythid');hz.style.width=hz.style.height=hd+'px';hz.style.left=(lx+iw/2-hd/2)+'px';hz.style.top=(ih/2-ih*crop-hd/2)+'px'}
+function ytSize(){var fr=document.getElementById('ytfr'),H=hero.clientHeight,W=hero.clientWidth,f=document.getElementById('ytif'),iw,ih,lx,ty;
+ if(W<860){iw=W*1.9;ih=iw*9/16;lx=(W-iw)/2;ty=H*.44-ih/2}else{iw=Math.max(W,H*16/9);ih=iw*9/16;lx=(W-iw)/2;ty=(H-ih)/2}
+ fr.style.width=W+'px';f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=lx+'px';f.style.top=ty+'px'}
 ytSize();addEventListener('resize',ytSize);
-window.onYouTubeIframeAPIReady=function(){ytP=new YT.Player('ytif',{events:{onReady:function(e){ytOK=true;try{e.target.mute()}catch(x){}if(e.target.getPlayerState()===1)ytPlaying=true},
- onStateChange:function(e){if(e.data===1)ytPlaying=true},onError:function(){ytOK=false;if(state==='film'&&hero.classList.contains('ytmode')){clearInterval(ytPoll);hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');filmPexels()}}}})};
+function ytMark(){if(!ytPlayT)ytPlayT=performance.now();ytPlaying=true}
+window.onYouTubeIframeAPIReady=function(){ytP=new YT.Player('ytif',{events:{onReady:function(e){ytOK=true;try{e.target.mute();var c=e.target.getCurrentTime();if(c>1.5){ytPlayT=0;ytPlaying=false;e.target.seekTo(0,true);e.target.playVideo()}else if(e.target.getPlayerState()===1)ytMark()}catch(x){}},
+ onStateChange:function(e){if(e.data===1)ytMark()},onError:function(){ytOK=false;if(state==='film'&&hero.classList.contains('ytmode')){clearInterval(ytPoll);hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');filmPexels()}}}})};
 (function(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){ytOK=false};document.head.appendChild(s)})();
 function vpt(x,y){var f=document.getElementById('ytif').getBoundingClientRect(),h=hero.getBoundingClientRect();return [f.left-h.left+x/VW*f.width,f.top-h.top+y/VH*f.height]}
 function ytFilm(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
  hero.classList.add('film','ytmode');va.classList.remove('on');vb.classList.remove('on');document.getElementById('scn').textContent='SCENE 01 · THINK 360°';
- ytSize();try{var c0=ytP.getCurrentTime();if(c0<YST-1||c0>YST+3)ytP.seekTo(YST,true);ytP.setPlaybackRate(2)}catch(e){}tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();document.getElementById('ytw').classList.add('on');capPlan();
- var slowed=false;clearInterval(ytPoll);ytPoll=setInterval(function(){var ct=ytP.getCurrentTime?ytP.getCurrentTime():0;
-  if(!slowed&&ct<SLOW&&ytP.getPlaybackRate&&ytP.getPlaybackRate()!==2)ytP.setPlaybackRate(2);
-  document.getElementById('scn').textContent=ct<47?'SCENE 01 · THINK 360°':ct<55?'SCENE 02 · TURN THE WHEEL':'SCENE 03 · TAKE OFF';
-  if(!slowed&&ct>=SLOW){slowed=true;ytP.setPlaybackRate(.5)}
-  if(ct>=TT){clearInterval(ytPoll);morph()}},40)}
-function capPlan(){T(200,function(){cap('c1',1)});T(1400,function(){cap('c1',0)});T(1500,function(){cap('c2',1)});T(2700,function(){cap('c2',0)});T(2800,function(){cap('c3',1)});T(4000,function(){cap('c3',0)});T(4100,function(){cap('c4',1)});T(16000,function(){if(state==='film'){clearInterval(ytPoll);finale()}})}
-// the video car becomes the icon car: same wheels, same spot, background goes black, then it grows into place
+ ytSize();tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();T(150,function(){cap('c1',1)});
+ var shown=false,slowed=false,t0=performance.now();clearInterval(ytPoll);ytPoll=setInterval(function(){var now=performance.now(),st=ytP.getPlayerState?ytP.getPlayerState():-1,ct=ytP.getCurrentTime?ytP.getCurrentTime():0;
+  if(st===1)ytMark();
+  if(!shown){if(ytPlayT&&st===1&&now-ytPlayT>HIDE_MS&&now-t0>1600){shown=true;try{ytP.setPlaybackRate(2)}catch(e){}document.getElementById('ytw').classList.add('on');capPlan()}
+   else if(now-t0>11000){clearInterval(ytPoll);hero.classList.remove('ytmode');filmPexels()}return}
+  document.getElementById('scn').textContent=ct<3.4?'SCENE 01 · THINK 360°':ct<10.4?'SCENE 02 · TURN THE WHEEL':'SCENE 03 · TAKE OFF';
+  if(!slowed&&ct>=SLOW){slowed=true;try{ytP.setPlaybackRate(.5)}catch(e){}}
+  if(ct>=TT){clearInterval(ytPoll);try{ytP.pauseVideo()}catch(e){}morph()}},30)}
+function capPlan(){cap('c1',0);T(250,function(){cap('c2',1)});T(1650,function(){cap('c2',0)});T(1800,function(){cap('c3',1)});T(3100,function(){cap('c3',0)});T(3250,function(){cap('c4',1)});T(12000,function(){if(state==='film'){clearInterval(ytPoll);finale()}})}
 function morph(){state='morph';timers.forEach(clearTimeout);timers=[];layout();
  var L=parseFloat(car.style.left),Tp=parseFloat(car.style.top),fw=SLOT[1],rw=SLOT[0],p1=vpt(VFW[0],VFW[1]),p2=vpt(VRW[0],VRW[1]);
  var k=Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/((rw.x-fw.x)*SC),ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0])*180/Math.PI,ox=fw.x*SC,oy=fw.y*SC;
@@ -463,7 +464,7 @@ function morph(){state='morph';timers.forEach(clearTimeout);timers=[];layout();
 function landed(){state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
  car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1000,.7)},150);setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},700)}
 function ytIsPlaying(){try{if(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1)ytPlaying=true}catch(e){}return ytPlaying}
-var started=false;function go(){if(started)return;if(!ytIsPlaying()&&performance.now()<8000){setTimeout(go,150);return}started=true;film()}
+var started=false;function go(){if(started)return;if(!ytIsPlaying()&&performance.now()<9000){setTimeout(go,150);return}started=true;film()}
 
 va.addEventListener('canplay',go);setTimeout(go,1500);
 va.addEventListener('error',function(){if(!ytOK)finale()});
