@@ -145,7 +145,7 @@ footer{background:#0d3f33;color:#a9c4ba;padding:22px 24px;font:11px 'JetBrains M
 </style>
 </head>
 <body>
-<header class="topbar"><a class="logo" href="#">CSM<b>·</b>PUZZLE</a><nav><a href="../">v1 쇼룸</a><a href="../v2/">v2 트랜스포머</a><a class="on" href="#">v3 퍼즐</a><a href="../choi_sungmin_portfolio_2026.pdf" target="_blank">PDF</a><a href="mailto:smsmart91@gmail.com">CONTACT</a></nav></header>
+<header class="topbar"><a class="logo" href="#">CSM<b>·</b>PUZZLE</a><nav><a href="../">v1 쇼룸</a><a href="../v2/">v2 트랜스포머</a><a class="on" href="#">v3 퍼즐</a><a href="../v4/">v4 기프트</a><a href="../v5/">v5 에볼루션</a><a href="../choi_sungmin_portfolio_2026.pdf" target="_blank">PDF</a><a href="mailto:smsmart91@gmail.com">CONTACT</a></nav></header>
 
 <section class="stage" id="stage">
   <div class="title"><p>PRODUCT PLANNER PORTFOLIO · v3</p><h1>브랜드 조각 4개를 맞추면<br>최성민의 이력이 열립니다</h1></div>
@@ -313,5 +313,38 @@ function closeCase(){caseEl.classList.remove('on');document.body.classList.remov
 document.addEventListener('click',function(e){var o=e.target.closest('.tc[data-open]');if(o){openCase(o.dataset.open);return}if(e.target.closest('[data-close]')){closeCase();return}var f=e.target.closest('.gal figure');if(f){var lb=document.getElementById('lb');lb.querySelector('img').src=f.querySelector('img').src;lb.style.display='flex';return}if(e.target.closest('#lb'))document.getElementById('lb').style.display='none'});
 addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
 </script>
+<!--EDITIONS:START-->
+<style>
+#csm-editions{background:#0f0f10;color:#e9e7e2;padding:46px 24px 36px;font-family:Pretendard,system-ui,-apple-system,sans-serif;border-top:1px solid #232326;position:relative;z-index:5;word-break:keep-all;text-align:left}
+#csm-editions *{box-sizing:border-box}
+#csm-editions .w{max-width:1120px;margin:0 auto}
+#csm-editions .h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#csm-editions small{display:block;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.3em;color:#8a8883}
+#csm-editions h3{font:800 22px/1.3 Pretendard,system-ui,sans-serif;letter-spacing:-.02em;margin:8px 0 0;color:#fff}
+#csm-editions .pdf{font:700 13px Pretendard,system-ui,sans-serif;color:#111;background:#e9e7e2;padding:10px 16px;border-radius:22px;text-decoration:none}
+#csm-editions .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+#csm-editions a.c{display:block;text-decoration:none;color:#e9e7e2;border:1px solid #2c2c30;border-radius:12px;padding:16px 16px 14px;transition:transform .25s,border-color .25s;background:#151517}
+#csm-editions a.c:hover{border-color:#e9e7e2;transform:translateY(-3px)}
+#csm-editions a.c b{display:block;font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:#9a988f;letter-spacing:.12em}
+#csm-editions a.c span{display:block;font:800 16px/1.3 Pretendard,system-ui,sans-serif;margin-top:6px;color:inherit}
+#csm-editions a.c i{display:block;font-style:normal;font-size:12px;color:#8a8883;margin-top:4px;line-height:1.45}
+#csm-editions a.c.on{background:#e9e7e2;color:#111;border-color:#e9e7e2}
+#csm-editions a.c.on b,#csm-editions a.c.on i{color:#555}
+#csm-editions .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:12px;color:#77756f}
+@media(max-width:860px){#csm-editions .g{grid-template-columns:1fr 1fr}#csm-editions h3{font-size:18px}}
+</style>
+<footer id="csm-editions"><div class="w">
+<div class="h"><div><small>ALL EDITIONS · 최성민 상품기획 포트폴리오</small><h3>같은 이력, 다섯 가지 방식으로 보기</h3></div><a class="pdf" href="https://csm-sm.github.io/portfolio/choi_sungmin_portfolio_2026.pdf" target="_blank">포트폴리오 PDF ↗</a></div>
+<div class="g">
+<a class="c" data-v="1" href="https://csm-sm.github.io/portfolio/"><b>v1</b><span>쇼룸</span><i>매장 쇼룸처럼 진열한 상품과 케이스</i></a>
+<a class="c" data-v="2" href="https://csm-sm.github.io/portfolio/v2/"><b>v2</b><span>트랜스포머</span><i>로봇 부품 9곳에 숨은 프로젝트</i></a>
+<a class="c" data-v="3" href="https://csm-sm.github.io/portfolio/v3/"><b>v3</b><span>퍼즐</span><i>브랜드 조각을 맞추면 이력 공개</i></a>
+<a class="c" data-v="4" href="https://csm-sm.github.io/portfolio/v4/"><b>v4</b><span>기프트 박스</span><i>선물상자를 열면 만든 상품이 등장</i></a>
+<a class="c" data-v="5" href="https://csm-sm.github.io/portfolio/v5/"><b>v5</b><span>에볼루션</span><i>사람이 진화하듯 상품도 진화</i></a>
+</div>
+<div class="f"><span>smsmart91@gmail.com · 010-5590-8597</span><span>© 2026 CHOI SUNGMIN</span></div>
+</div></footer>
+<script>(function(){var m=location.pathname.match(/\/v(\d)\//),v=m?m[1]:'1',a=document.querySelector('#csm-editions a.c[data-v="'+v+'"]');if(a){a.classList.add('on');a.querySelector('i').textContent='지금 보고 있는 버전'}})();</script>
+<!--EDITIONS:END-->
 </body>
 </html>
