@@ -332,7 +332,7 @@ function filmPexels(){state='film';hero.classList.remove('final','ready');car.cl
  T(5000,function(){cap('c2',0);boom();document.getElementById('scn').textContent='SCENE 02 · TURN THE WHEEL';vb.currentTime=0;vb.classList.add('on');vb.play().catch(function(){});T(30,function(){vb.classList.add('zoom')});va.classList.remove('on')});
  T(5500,function(){cap('c3',1)});T(7300,function(){cap('c3',0);vb.playbackRate=.6});T(7500,function(){cap('c4',1)});
  T(9600,function(){cap('c4',0);finale()})}
-function finale(){timers.forEach(clearTimeout);timers=[];clearInterval(ytPoll);hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');try{ytP&&ytP.pauseVideo()}catch(e){}boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
+function finale(){timers.forEach(clearTimeout);timers=[];clearInterval(ytPoll);setTimeout(function(){if(state==='final')hero.classList.remove('ytmode')},900);document.getElementById('ytw').classList.remove('on');try{ytP&&ytP.pauseVideo()}catch(e){}boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
  va.classList.remove('on');vb.classList.remove('on');setTimeout(function(){va.pause();vb.pause()},600);
  car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1100,.7)},500);
  setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},1500)}
