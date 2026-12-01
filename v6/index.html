@@ -233,7 +233,12 @@ body.lock{overflow:hidden}
 /* ===== YouTube Shorts intro (official embed, 2x) ===== */
 .r-yt{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .6s;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 50%,#0a3a40 0%,#03161a 45%,#000 80%);pointer-events:none}
 .r-yt.on{opacity:1}
-.r-yt .cut{position:absolute;inset:0;background:#000;opacity:1;z-index:2;pointer-events:none}
+.r-yt .blk{position:absolute;inset:0;background:#000;opacity:0;z-index:2;pointer-events:none;transition:opacity .45s ease-out;-webkit-mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%);mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%)}
+.r-yt.dark .blk{opacity:1}
+.r-yt .hid{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.92) 0 38%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 72%);-webkit-backdrop-filter:blur(9px) brightness(.3);backdrop-filter:blur(9px) brightness(.3);-webkit-mask-image:radial-gradient(circle,#000 0 46%,transparent 72%);mask-image:radial-gradient(circle,#000 0 46%,transparent 72%)}
+.morph .r-car .float{animation:none}
+.r-hero:not(.ready) .nz{opacity:0}
+.nz{transition:opacity .6s}
 .r-yt .ret{position:absolute;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.96) 0 52%,rgba(0,0,0,.55) 53% 64%,rgba(0,0,0,0) 66%);z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .r-yt .ret:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(67,224,224,.85);box-shadow:0 0 14px rgba(67,224,224,.5)}
 .r-yt .ret s{position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(67,224,224,.45);animation:spin 6s linear infinite}
@@ -261,9 +266,9 @@ body.lock{overflow:hidden}
 <section class="r-hero" id="hero">
  <video class="r-vid" id="va" src="assets/intro_a.mp4" muted playsinline preload="auto"></video>
  <video class="r-vid" id="vb" src="assets/intro_b.mp4" muted playsinline preload="auto"></video>
- <div class="r-yt" id="ytw"><span class="side l">THINK</span><div class="fr" id="ytfr"><div id="ytp"></div><i class="cut" id="ytcut"></i><b class="ret" id="ytret"><s></s><em>2×</em></b></div><span class="side r">360°</span><span class="spd">▶▶ 2.0×</span></div>
+ <div class="r-yt" id="ytw"><span class="side l">THINK</span><div class="fr" id="ytfr"><div id="ytp"></div><i class="blk" id="ytblk"></i><i class="hid" id="ythid"></i></div><span class="side r">360°</span></div>
  <div class="r-ytc">영상: YouTube <a href="https://www.youtube.com/shorts/AATNh3qm29Q" target="_blank" rel="noopener">테모TV 「테슬라 로드스터 공개」</a> · 공식 임베드 2배속 재생</div>
- <div class="r-car" id="car"><div class="float" id="carf"><img src="assets/car_side.jpg" alt="추진 노즐로 공중에 뜬 로드스터, 바퀴 휠캡에 브랜드 엠블럼"></div></div>
+ <div class="r-car" id="car"><div class="float" id="carf"><img src="assets/car_side_l.jpg" alt="추진 노즐로 공중에 뜬 로드스터(앞이 왼쪽), 바퀴 휠캡에 브랜드 엠블럼"></div></div>
  <div class="r-shade"></div>
  <div class="r-bar t"></div><div class="r-bar b"></div>
  <div class="r-flash" id="flash"></div>
@@ -381,7 +386,7 @@ function closeCase(){caseEl.classList.remove('on');document.body.classList.remov
 
 
 // ===== wheel data (side-view car_side.jpg 1672x941) =====
-var IMGW=1672,IMGH=941,CARBOX=[190,160,1485,500];
+var IMGW=1672,IMGH=941,CARBOX=[187,160,1482,500];
 var WH=[
  {id:'genesis',n:'GENESIS',no:'01',yr:'2023',co:'오토앤',ring:'GENESIS · BOUTIQUE COLLECTION · AUTOEN · 2023 · ',c:'#151517',c2:'#d9d4cc',sym:'assets/s_genesis.png',sw:.70,sh:.30,
   title:'제네시스 BL 굿즈 제안 → 컬렉션 제작',lead:'국내 브랜드 부티크 품목을 전수 비교해 빈 카테고리를 찾고, 3개 축으로 제안해 실제 부티크 상품 제작까지 이어갔습니다.',
@@ -401,8 +406,8 @@ var WH=[
   items:[['c_cue1','한정판 큐 A'],['c_cue2','한정판 큐 B'],['c_cue3','중급자용 큐'],['c_box','선골 패키지'],['c_tip','팁 패키지'],['c_joint','조인트 캡']],cases:[['cento','케이스 자세히 보기']]}
 ];
 // two upright wheels: rear (past) and front (next)
-var SLOT=[{x:400.3,y:379.9,r:97,list:[3,0],tag:'REAR · 2018 → 2023'},{x:1268.7,y:380.9,r:97,list:[1,2],tag:'FRONT · 2023 → 2026'}];
-var NOZ=[[573,478],[834,478],[1096,478]];
+var SLOT=[{x:1271.7,y:379.9,r:97,list:[3,0],tag:'REAR · 2018 → 2023'},{x:403.3,y:380.9,r:97,list:[1,2],tag:'FRONT · 2023 → 2026'}];
+var NOZ=[[1099,478],[838,478],[576,478]];
 function slotOf(i){return SLOT[0].list.indexOf(i)>=0?0:1}
 // hubcap: round logo + English text wrapped 360 degrees
 function hubSVG(w,uid){var s=w.sw*200,h=w.sh*200;
@@ -446,19 +451,19 @@ function cap(id,on){var el=document.getElementById(id);if(on){el.classList.remov
 function boom(){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');shake()}
 function shake(){hero.classList.remove('shake');void hero.offsetWidth;hero.classList.add('shake')}
 function tc(){var t=(performance.now()-tcStart)/1000,f=Math.floor((t%1)*24);document.getElementById('tcv').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(f).padStart(2,'0');tcRaf=requestAnimationFrame(tc)}
-function film(){if(ytOK){ytFilm();return}filmPexels()}
+function film(){if(ytOK&&ytIsPlaying()){ytFilm();return}filmPexels()}
 function filmPexels(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
  hero.classList.add('film');tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();
  va.currentTime=0;va.playbackRate=1;vb.classList.remove('on','zoom');va.classList.add('on');va.play().catch(function(){});T(30,function(){va.classList.add('zoom')});
  T(700,function(){cap('c1',1)});T(2500,function(){cap('c1',0);va.playbackRate=.55});T(2700,function(){cap('c2',1)});
- T(5000,function(){cap('c2',0);boom();document.getElementById('scn').textContent='SCENE 02 · TURN THE WHEEL';vb.currentTime=0;vb.classList.add('on');vb.play().catch(function(){});T(30,function(){vb.classList.add('zoom')});va.classList.remove('on')});
+ T(5000,function(){cap('c2',0);document.getElementById('scn').textContent='SCENE 02 · TURN THE WHEEL';vb.currentTime=0;vb.classList.add('on');vb.play().catch(function(){});T(30,function(){vb.classList.add('zoom')});va.classList.remove('on')});
  T(5500,function(){cap('c3',1)});T(7300,function(){cap('c3',0);vb.playbackRate=.6});T(7500,function(){cap('c4',1)});
  T(9600,function(){cap('c4',0);finale()})}
-function finale(){timers.forEach(clearTimeout);timers=[];clearInterval(ytPoll);setTimeout(function(){if(state==='final')hero.classList.remove('ytmode')},900);document.getElementById('ytw').classList.remove('on');try{ytP&&ytP.pauseVideo()}catch(e){}boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
+function finale(){timers.forEach(clearTimeout);timers=[];clearInterval(ytPoll);setTimeout(function(){if(state==='final')hero.classList.remove('ytmode')},900);document.getElementById('ytw').classList.remove('on');try{ytP&&ytP.pauseVideo()}catch(e){}state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
  va.classList.remove('on');vb.classList.remove('on');setTimeout(function(){va.pause();vb.pause()},600);
  car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1100,.7)},500);
  setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},1500)}
-document.getElementById('skip').onclick=finale;document.getElementById('replay').onclick=function(){scrollTo({top:0});film()};
+document.getElementById('skip').onclick=function(){if(state==='film'||state==='morph'){clearInterval(ytPoll);car.style.transition='';car.style.transform='';car.style.opacity='';hero.classList.remove('morph');finale()}};document.getElementById('replay').onclick=function(){scrollTo({top:0});location.reload()};
 
 // ===== smoke engine (sprite particles) =====
 var cv=document.getElementById('smoke'),cx=cv.getContext('2d'),parts=[],sRaf=0,DPR=Math.min(2,devicePixelRatio||1);
@@ -539,25 +544,48 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-case
 addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
 // start film when video can play (fallback to finale if autoplay blocked)
 
-// ===== YouTube Shorts intro: highlights at 2x via the official IFrame player =====
-var ytP=null,ytOK=false,ytPoll=0,YTID='AATNh3qm29Q',SEG=[[9,17.5],[43,46.6],[50,62.5]];
+// ===== YouTube Shorts intro: one continuous take at 2x (official embed, URL autoplay) =====
+var ytP=null,ytOK=false,ytPlaying=false,ytPoll=0,YTID='AATNh3qm29Q',YST=46.8,SLOW=56.45,TT=56.97;
+var VW=608,VH=1080,VFW=[204,770],VRW=[313,774],VBOX=[128,722,344,798];   // car in the source frame at 57.0s (faces left)
+(function(){var f=document.createElement('iframe');f.id='ytif';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; encrypted-media');f.title='YouTube 테모TV 테슬라 로드스터 공개';
+ f.src='https://www.youtube.com/embed/'+YTID+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&start='+YST+'&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+ document.getElementById('ytp').replaceWith(f)})();
 function ytSize(){var fr=document.getElementById('ytfr'),H=hero.clientHeight,W=hero.clientWidth,crop=.2,ih=H/(1-crop-.06),iw=ih*9/16,fw=Math.min(W,iw);
- fr.style.width=fw+'px';hero.style.setProperty('--fw',fw+'px');var f=fr.querySelector('iframe');if(f){f.style.width=iw+'px';f.style.height=ih+'px';f.style.top=(-ih*crop)+'px';f.style.left=((fw-iw)/2)+'px'}
- var rt=document.getElementById('ytret');if(rt)rt.style.top=(ih/2-ih*crop)+'px'}
-addEventListener('resize',ytSize);
-window.onYouTubeIframeAPIReady=function(){ytP=new YT.Player('ytp',{videoId:YTID,playerVars:{autoplay:0,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:SEG[0][0]},
- events:{onReady:function(e){e.target.mute();ytOK=true;ytSize()},onError:function(){ytOK=false;if(state==='film'&&hero.classList.contains('ytmode')){hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');filmPexels()}}}})};
+ fr.style.width=fw+'px';hero.style.setProperty('--fw',fw+'px');var f=document.getElementById('ytif'),lx=(fw-iw)/2;
+ if(fw<iw){lx=Math.max(fw-iw,Math.min(0,fw/2-300/VW*iw))}
+ f.style.width=iw+'px';f.style.height=ih+'px';f.style.top=(-ih*crop)+'px';f.style.left=lx+'px';
+ var hd=iw*.2,hz=document.getElementById('ythid');hz.style.width=hz.style.height=hd+'px';hz.style.left=(lx+iw/2-hd/2)+'px';hz.style.top=(ih/2-ih*crop-hd/2)+'px'}
+ytSize();addEventListener('resize',ytSize);
+window.onYouTubeIframeAPIReady=function(){ytP=new YT.Player('ytif',{events:{onReady:function(e){ytOK=true;try{e.target.mute()}catch(x){}if(e.target.getPlayerState()===1)ytPlaying=true},
+ onStateChange:function(e){if(e.data===1)ytPlaying=true},onError:function(){ytOK=false;if(state==='film'&&hero.classList.contains('ytmode')){clearInterval(ytPoll);hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');filmPexels()}}}})};
 (function(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){ytOK=false};document.head.appendChild(s)})();
+function vpt(x,y){var f=document.getElementById('ytif').getBoundingClientRect(),h=hero.getBoundingClientRect();return [f.left-h.left+x/VW*f.width,f.top-h.top+y/VH*f.height]}
 function ytFilm(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
  hero.classList.add('film','ytmode');va.classList.remove('on');vb.classList.remove('on');document.getElementById('scn').textContent='SCENE 01 · THINK 360°';
- ytSize();var si=0,started=false,t0=performance.now();ytP.mute();ytP.loadVideoById({videoId:YTID,startSeconds:SEG[0][0]});
- clearInterval(ytPoll);ytPoll=setInterval(function(){var st=ytP.getPlayerState?ytP.getPlayerState():-1,ct=ytP.getCurrentTime?ytP.getCurrentTime():0;
-  if(st===1&&!started){started=true;tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();document.getElementById('ytw').classList.add('on');ytCut();capPlan()}if(started&&ytP.getPlaybackRate()!==2)ytP.setPlaybackRate(2);
-  if(!started&&performance.now()-t0>9000){clearInterval(ytPoll);hero.classList.remove('ytmode');filmPexels();return}
-  if(started&&ct>=SEG[si][1]){si++;if(si>=SEG.length){clearInterval(ytPoll);finale();return}ytP.seekTo(SEG[si][0],true);ytCut();boom();document.getElementById('scn').textContent=si===1?'SCENE 02 · TURN THE WHEEL':'SCENE 03 · TAKE OFF'}},80)}
-function ytCut(){var c=document.getElementById('ytcut');c.classList.remove('go');c.style.opacity=1;void c.offsetWidth;c.style.opacity='';c.classList.add('go')}
-function capPlan(){T(300,function(){cap('c1',1)});T(2300,function(){cap('c1',0)});T(2500,function(){cap('c2',1)});T(4300,function(){cap('c2',0)});T(4500,function(){cap('c3',1)});T(7600,function(){cap('c3',0)});T(7800,function(){cap('c4',1)});T(16000,function(){if(state==='film'){clearInterval(ytPoll);finale()}})}
-var started=false;function go(){if(started)return;if(!ytOK&&performance.now()<7000){setTimeout(go,200);return}started=true;film()}
+ ytSize();try{var c0=ytP.getCurrentTime();if(c0<YST-1||c0>YST+3)ytP.seekTo(YST,true);ytP.setPlaybackRate(2)}catch(e){}tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();document.getElementById('ytw').classList.add('on');capPlan();
+ var slowed=false;clearInterval(ytPoll);ytPoll=setInterval(function(){var ct=ytP.getCurrentTime?ytP.getCurrentTime():0;
+  if(!slowed&&ct<SLOW&&ytP.getPlaybackRate&&ytP.getPlaybackRate()!==2)ytP.setPlaybackRate(2);
+  document.getElementById('scn').textContent=ct<47?'SCENE 01 · THINK 360°':ct<55?'SCENE 02 · TURN THE WHEEL':'SCENE 03 · TAKE OFF';
+  if(!slowed&&ct>=SLOW){slowed=true;ytP.setPlaybackRate(.5)}
+  if(ct>=TT){clearInterval(ytPoll);morph()}},40)}
+function capPlan(){T(200,function(){cap('c1',1)});T(1400,function(){cap('c1',0)});T(1500,function(){cap('c2',1)});T(2700,function(){cap('c2',0)});T(2800,function(){cap('c3',1)});T(4000,function(){cap('c3',0)});T(4100,function(){cap('c4',1)});T(16000,function(){if(state==='film'){clearInterval(ytPoll);finale()}})}
+// the video car becomes the icon car: same wheels, same spot, background goes black, then it grows into place
+function morph(){state='morph';timers.forEach(clearTimeout);timers=[];layout();
+ var L=parseFloat(car.style.left),Tp=parseFloat(car.style.top),fw=SLOT[1],rw=SLOT[0],p1=vpt(VFW[0],VFW[1]),p2=vpt(VRW[0],VRW[1]);
+ var k=Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/((rw.x-fw.x)*SC),ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0])*180/Math.PI,ox=fw.x*SC,oy=fw.y*SC;
+ var b1=vpt(VBOX[0],VBOX[1]),b2=vpt(VBOX[2],VBOX[3]),fr=document.getElementById('ytfr').getBoundingClientRect(),hr=hero.getBoundingClientRect(),blk=document.getElementById('ytblk');
+ blk.style.setProperty('--hx',((b1[0]+b2[0])/2-(fr.left-hr.left))+'px');blk.style.setProperty('--hy',((b1[1]+b2[1])/2-(fr.top-hr.top))+'px');blk.style.setProperty('--hw',((b2[0]-b1[0])*.85)+'px');blk.style.setProperty('--hh',((b2[1]-b1[1])*1.1)+'px');
+ hero.classList.add('morph');car.style.transition='none';car.style.transformOrigin=ox+'px '+oy+'px';
+ var tf0='translate('+(p1[0]-(L+ox))+'px,'+(p1[1]-(Tp+oy))+'px) rotate('+ang+'deg) scale('+k+')';car.style.transform=tf0;car.style.opacity='0';car.classList.add('on');void car.offsetWidth;
+ document.getElementById('ytw').classList.add('dark');cap('c4',0);
+ setTimeout(function(){car.style.transition='opacity .4s ease-out';car.style.opacity='1'},260);
+ setTimeout(function(){document.getElementById('ytw').classList.remove('on');try{ytP.pauseVideo()}catch(e){}},700);
+ setTimeout(function(){car.style.transition='transform 1.6s cubic-bezier(.65,0,.25,1)';car.style.transform='translate(0px,0px) rotate(0deg) scale(1)';hero.classList.add('final')},1000);
+ setTimeout(function(){car.style.transition='';car.style.transform='';car.style.opacity='';car.style.transformOrigin='';hero.classList.remove('morph','ytmode');document.getElementById('ytw').classList.remove('dark');landed()},2650)}
+function landed(){state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
+ car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1000,.7)},150);setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},700)}
+function ytIsPlaying(){try{if(ytP&&ytP.getPlayerState&&ytP.getPlayerState()===1)ytPlaying=true}catch(e){}return ytPlaying}
+var started=false;function go(){if(started)return;if(!ytIsPlaying()&&performance.now()<8000){setTimeout(go,150);return}started=true;film()}
 
 va.addEventListener('canplay',go);setTimeout(go,1500);
 va.addEventListener('error',function(){if(!ytOK)finale()});
