@@ -229,6 +229,29 @@ body.lock{overflow:hidden}
  .hub .tg{display:none}
  .hub .lbl{font-size:8.5px;padding:2px 6px;top:calc(100% + 6px)}
 }
+
+/* ===== YouTube Shorts intro (official embed, 2x) ===== */
+.r-yt{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .6s;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 50%,#0a3a40 0%,#03161a 45%,#000 80%);pointer-events:none}
+.r-yt.on{opacity:1}
+.r-yt .cut{position:absolute;inset:0;background:#000;opacity:1;z-index:2;pointer-events:none}
+.r-yt .ret{position:absolute;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.96) 0 52%,rgba(0,0,0,.55) 53% 64%,rgba(0,0,0,0) 66%);z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.r-yt .ret:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(67,224,224,.85);box-shadow:0 0 14px rgba(67,224,224,.5)}
+.r-yt .ret s{position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(67,224,224,.45);animation:spin 6s linear infinite}
+.r-yt .ret em{font:800 15px 'JetBrains Mono',monospace;font-style:normal;color:#43e0e0;letter-spacing:.04em}
+.r-yt .cut.go{animation:ytcut .7s ease-out forwards}
+@keyframes ytcut{0%,55%{opacity:1}100%{opacity:0}}
+.r-yt .fr{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 0 1px rgba(67,224,224,.35),0 0 80px rgba(67,224,224,.25)}
+.r-yt iframe{position:absolute;left:0;border:0;pointer-events:none}
+.r-yt .side{position:absolute;top:50%;transform:translateY(-50%);font:900 clamp(40px,7vw,120px)/.9 Pretendard;letter-spacing:-.05em;color:rgba(67,224,224,.08);white-space:nowrap}
+.r-yt .side.l{right:calc(50% + var(--fw,350px)/2 + 30px);text-align:right}.r-yt .side.r{left:calc(50% + var(--fw,350px)/2 + 30px)}
+.r-yt .spd{position:absolute;right:28px;bottom:calc(9vh + 14px);font:800 12px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#43e0e0;z-index:9}
+.r-ytc{position:absolute;left:28px;top:calc(9vh + 16px);z-index:9;font:600 11px Pretendard;color:#9fb3b8;opacity:0;transition:opacity .6s;pointer-events:none}
+.r-ytc a{color:#cfe;text-decoration:underline;pointer-events:auto}
+.ytmode .r-ytc{opacity:1}
+.ytmode .r-cap{top:auto;bottom:calc(9vh + 54px);transform:none}
+.ytmode .r-cap span{font-size:clamp(24px,3.2vw,46px);background:rgba(0,0,0,.55);padding:6px 16px;border-radius:10px}
+.final .r-ytc{opacity:0;pointer-events:none}.final .r-ytc a{pointer-events:none}
+@media(max-width:860px){.r-yt .side{display:none}.r-ytc{left:14px;top:calc(7vh + 10px);font-size:10px}.r-yt .spd{right:14px;bottom:calc(7vh + 10px)}.ytmode .r-cap{bottom:calc(7vh + 40px)}}
 </style>
 </head>
 <body>
@@ -238,6 +261,8 @@ body.lock{overflow:hidden}
 <section class="r-hero" id="hero">
  <video class="r-vid" id="va" src="assets/intro_a.mp4" muted playsinline preload="auto"></video>
  <video class="r-vid" id="vb" src="assets/intro_b.mp4" muted playsinline preload="auto"></video>
+ <div class="r-yt" id="ytw"><span class="side l">THINK</span><div class="fr" id="ytfr"><div id="ytp"></div><i class="cut" id="ytcut"></i><b class="ret" id="ytret"><s></s><em>2×</em></b></div><span class="side r">360°</span><span class="spd">▶▶ 2.0×</span></div>
+ <div class="r-ytc">영상: YouTube <a href="https://www.youtube.com/shorts/AATNh3qm29Q" target="_blank" rel="noopener">테모TV 「테슬라 로드스터 공개」</a> · 공식 임베드 2배속 재생</div>
  <div class="r-car" id="car"><div class="float" id="carf"><img src="assets/car_side.jpg" alt="추진 노즐로 공중에 뜬 로드스터, 바퀴 휠캡에 브랜드 엠블럼"></div></div>
  <div class="r-shade"></div>
  <div class="r-bar t"></div><div class="r-bar b"></div>
@@ -263,7 +288,7 @@ body.lock{overflow:hidden}
   <p class="w-ld smk">지금은 구강케어 브랜드에서 신제품을 맡고, 반복 업무를 시스템으로 바꾸는 일을 함께 하고 있습니다.</p>
   <div class="eng2 smk"><button data-case="oral"><b>ORAL CARE · 2026</b><span>구강케어 신제품 PM 9개 라인</span><i>제조사 발굴부터 양산 감리, 허가·표시사항까지 신제품을 책임집니다.</i></button><button data-case="ai"><b>AI WORKFLOW · 2026</b><span>AI로 일하는 상품기획</span><i>사내 업무 자동화 21건, AI 업무 포털 77개 기능을 직접 만들었습니다.</i></button></div>
  </div></div>
- <p class="w-note">각 로고는 해당 브랜드의 상표이며 협업·납품·입점 이력을 나타내기 위해 휠캡 엠블럼으로 표시했습니다. 도입부 실사 영상은 Pexels 무료 라이선스 영상(@themoonrunnerrs)이며, 공중에 뜬 로드스터 이미지는 AI로 생성했습니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
+ <p class="w-note">각 로고는 해당 브랜드의 상표이며 협업·납품·입점 이력을 나타내기 위해 휠캡 엠블럼으로 표시했습니다. 도입부 영상은 YouTube 테모TV 쇼츠 「테슬라 로드스터 공개」를 YouTube 공식 플레이어로 임베드해 일부 구간을 2배속 재생한 것으로 본인 작업물이 아닙니다(재생이 안 되면 Pexels 무료 영상 @themoonrunnerrs로 대체). 공중에 뜬 로드스터 이미지는 AI로 생성했습니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
 </section>
 
 <canvas id="smoke"></canvas>
@@ -421,14 +446,15 @@ function cap(id,on){var el=document.getElementById(id);if(on){el.classList.remov
 function boom(){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');shake()}
 function shake(){hero.classList.remove('shake');void hero.offsetWidth;hero.classList.add('shake')}
 function tc(){var t=(performance.now()-tcStart)/1000,f=Math.floor((t%1)*24);document.getElementById('tcv').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(f).padStart(2,'0');tcRaf=requestAnimationFrame(tc)}
-function film(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
+function film(){if(ytOK){ytFilm();return}filmPexels()}
+function filmPexels(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
  hero.classList.add('film');tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();
  va.currentTime=0;va.playbackRate=1;vb.classList.remove('on','zoom');va.classList.add('on');va.play().catch(function(){});T(30,function(){va.classList.add('zoom')});
  T(700,function(){cap('c1',1)});T(2500,function(){cap('c1',0);va.playbackRate=.55});T(2700,function(){cap('c2',1)});
  T(5000,function(){cap('c2',0);boom();document.getElementById('scn').textContent='SCENE 02 · TURN THE WHEEL';vb.currentTime=0;vb.classList.add('on');vb.play().catch(function(){});T(30,function(){vb.classList.add('zoom')});va.classList.remove('on')});
  T(5500,function(){cap('c3',1)});T(7300,function(){cap('c3',0);vb.playbackRate=.6});T(7500,function(){cap('c4',1)});
  T(9600,function(){cap('c4',0);finale()})}
-function finale(){timers.forEach(clearTimeout);timers=[];boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
+function finale(){timers.forEach(clearTimeout);timers=[];clearInterval(ytPoll);hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');try{ytP&&ytP.pauseVideo()}catch(e){}boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
  va.classList.remove('on');vb.classList.remove('on');setTimeout(function(){va.pause();vb.pause()},600);
  car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1100,.7)},500);
  setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},1500)}
@@ -512,9 +538,29 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-case
  if(e.target.closest('#lb'))document.getElementById('lb').style.display='none'});
 addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
 // start film when video can play (fallback to finale if autoplay blocked)
-var started=false;function go(){if(started)return;started=true;film()}
+
+// ===== YouTube Shorts intro: highlights at 2x via the official IFrame player =====
+var ytP=null,ytOK=false,ytPoll=0,YTID='AATNh3qm29Q',SEG=[[9,17.5],[43,46.6],[50,62.5]];
+function ytSize(){var fr=document.getElementById('ytfr'),H=hero.clientHeight,W=hero.clientWidth,crop=.2,ih=H/(1-crop-.06),iw=ih*9/16,fw=Math.min(W,iw);
+ fr.style.width=fw+'px';hero.style.setProperty('--fw',fw+'px');var f=fr.querySelector('iframe');if(f){f.style.width=iw+'px';f.style.height=ih+'px';f.style.top=(-ih*crop)+'px';f.style.left=((fw-iw)/2)+'px'}
+ var rt=document.getElementById('ytret');if(rt)rt.style.top=(ih/2-ih*crop)+'px'}
+addEventListener('resize',ytSize);
+window.onYouTubeIframeAPIReady=function(){ytP=new YT.Player('ytp',{videoId:YTID,playerVars:{autoplay:0,mute:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,fs:0,start:SEG[0][0]},
+ events:{onReady:function(e){e.target.mute();ytOK=true;ytSize()},onError:function(){ytOK=false;if(state==='film'&&hero.classList.contains('ytmode')){hero.classList.remove('ytmode');document.getElementById('ytw').classList.remove('on');filmPexels()}}}})};
+(function(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){ytOK=false};document.head.appendChild(s)})();
+function ytFilm(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
+ hero.classList.add('film','ytmode');va.classList.remove('on');vb.classList.remove('on');document.getElementById('scn').textContent='SCENE 01 · THINK 360°';
+ ytSize();var si=0,started=false,t0=performance.now();ytP.mute();ytP.loadVideoById({videoId:YTID,startSeconds:SEG[0][0]});
+ clearInterval(ytPoll);ytPoll=setInterval(function(){var st=ytP.getPlayerState?ytP.getPlayerState():-1,ct=ytP.getCurrentTime?ytP.getCurrentTime():0;
+  if(st===1&&!started){started=true;tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();document.getElementById('ytw').classList.add('on');ytCut();capPlan()}if(started&&ytP.getPlaybackRate()!==2)ytP.setPlaybackRate(2);
+  if(!started&&performance.now()-t0>9000){clearInterval(ytPoll);hero.classList.remove('ytmode');filmPexels();return}
+  if(started&&ct>=SEG[si][1]){si++;if(si>=SEG.length){clearInterval(ytPoll);finale();return}ytP.seekTo(SEG[si][0],true);ytCut();boom();document.getElementById('scn').textContent=si===1?'SCENE 02 · TURN THE WHEEL':'SCENE 03 · TAKE OFF'}},80)}
+function ytCut(){var c=document.getElementById('ytcut');c.classList.remove('go');c.style.opacity=1;void c.offsetWidth;c.style.opacity='';c.classList.add('go')}
+function capPlan(){T(300,function(){cap('c1',1)});T(2300,function(){cap('c1',0)});T(2500,function(){cap('c2',1)});T(4300,function(){cap('c2',0)});T(4500,function(){cap('c3',1)});T(7600,function(){cap('c3',0)});T(7800,function(){cap('c4',1)});T(16000,function(){if(state==='film'){clearInterval(ytPoll);finale()}})}
+var started=false;function go(){if(started)return;if(!ytOK&&performance.now()<7000){setTimeout(go,200);return}started=true;film()}
+
 va.addEventListener('canplay',go);setTimeout(go,1500);
-va.addEventListener('error',finale);
+va.addEventListener('error',function(){if(!ytOK)finale()});
 </script>
 <!--EDITIONS:START-->
 <style>
