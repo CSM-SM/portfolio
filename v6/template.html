@@ -187,7 +187,7 @@ body.lock{overflow:hidden}
 /* ===== YouTube Shorts intro (official embed, 2x) ===== */
 .r-yt{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .6s;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 50%,#0a3a40 0%,#03161a 45%,#000 80%);pointer-events:none}
 .r-yt.on{opacity:1}
-.r-yt .blk{position:absolute;inset:0;background:#000;opacity:0;z-index:2;pointer-events:none;transition:opacity .45s ease-out;-webkit-mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%);mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%)}
+.r-yt .blk{position:absolute;inset:0;background:#000;opacity:0;z-index:2;pointer-events:none;transition:opacity .3s ease-out;-webkit-mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%);mask-image:radial-gradient(ellipse var(--hw,120px) var(--hh,50px) at var(--hx,50%) var(--hy,50%),transparent 0 55%,#000 100%)}
 .r-yt.dark .blk{opacity:1}
 .r-yt .hid{position:absolute;z-index:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.92) 0 38%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 72%);-webkit-backdrop-filter:blur(9px) brightness(.3);backdrop-filter:blur(9px) brightness(.3);-webkit-mask-image:radial-gradient(circle,#000 0 46%,transparent 72%);mask-image:radial-gradient(circle,#000 0 46%,transparent 72%)}
 .morph .r-car .float{animation:none}
@@ -452,12 +452,12 @@ function morph(){state='morph';timers.forEach(clearTimeout);timers=[];layout();
  var L=parseFloat(car.style.left),Tp=parseFloat(car.style.top),fw=SLOT[1],rw=SLOT[0],p1=vpt(VFW[0],VFW[1]),p2=vpt(VRW[0],VRW[1]);
  var k=Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/((rw.x-fw.x)*SC),ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0])*180/Math.PI,ox=fw.x*SC,oy=fw.y*SC;
  var b1=vpt(VBOX[0],VBOX[1]),b2=vpt(VBOX[2],VBOX[3]),fr=document.getElementById('ytfr').getBoundingClientRect(),hr=hero.getBoundingClientRect(),blk=document.getElementById('ytblk');
- blk.style.setProperty('--hx',((b1[0]+b2[0])/2-(fr.left-hr.left))+'px');blk.style.setProperty('--hy',((b1[1]+b2[1])/2-(fr.top-hr.top))+'px');blk.style.setProperty('--hw',((b2[0]-b1[0])*.85)+'px');blk.style.setProperty('--hh',((b2[1]-b1[1])*1.1)+'px');
+ blk.style.setProperty('--hx',((b1[0]+b2[0])/2-(fr.left-hr.left))+'px');blk.style.setProperty('--hy',((b1[1]+b2[1])/2-(fr.top-hr.top))+'px');blk.style.setProperty('--hw',((b2[0]-b1[0])*.62)+'px');blk.style.setProperty('--hh',((b2[1]-b1[1])*.75)+'px');
  hero.classList.add('morph');car.style.transition='none';car.style.transformOrigin=ox+'px '+oy+'px';
  var tf0='translate('+(p1[0]-(L+ox))+'px,'+(p1[1]-(Tp+oy))+'px) rotate('+ang+'deg) scale('+k+')';car.style.transform=tf0;car.style.opacity='0';car.classList.add('on');void car.offsetWidth;
  document.getElementById('ytw').classList.add('dark');cap('c4',0);
- setTimeout(function(){car.style.transition='opacity .4s ease-out';car.style.opacity='1'},260);
- setTimeout(function(){document.getElementById('ytw').classList.remove('on');try{ytP.pauseVideo()}catch(e){}},700);
+ setTimeout(function(){car.style.transition='opacity .35s ease-out';car.style.opacity='1'},200);
+ setTimeout(function(){document.getElementById('ytw').classList.remove('on');try{ytP.pauseVideo()}catch(e){}},480);
  setTimeout(function(){car.style.transition='transform 1.6s cubic-bezier(.65,0,.25,1)';car.style.transform='translate(0px,0px) rotate(0deg) scale(1)';hero.classList.add('final')},1000);
  setTimeout(function(){car.style.transition='';car.style.transform='';car.style.opacity='';car.style.transformOrigin='';hero.classList.remove('morph','ytmode');document.getElementById('ytw').classList.remove('dark');landed()},2650)}
 function landed(){state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
