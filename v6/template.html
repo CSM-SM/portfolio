@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>최성민 · 상품기획 포트폴리오 v6 — ROADSTER 360°</title>
+<meta name="description" content="아무도 생각하지 않은 제품을, 모두가 떠올리는 제품으로. 상품기획자 최성민">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#141414;--iv:#F2EEE5;--acc:#E2531E;--g:#6d6a64;--line:#d9d3c7;--cy:#43e0e0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050506;color:#eceae6;font-family:Pretendard,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+/* hero */
+.r-hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#000}
+.r-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;transform:scale(1.02)}
+.r-vid.on{opacity:1}
+.r-vid.zoom{transition:opacity .5s,transform 6s cubic-bezier(.2,.6,.2,1);transform:scale(1.16)}
+.r-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%),linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.1) 40%,rgba(0,0,0,.55));pointer-events:none;z-index:2}
+.r-bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height 1s cubic-bezier(.6,0,.2,1)}
+.r-bar.t{top:0}.r-bar.b{bottom:0}
+.film .r-bar{height:9vh}
+.final .r-bar{height:0}
+.r-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:7;pointer-events:none}
+.r-flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
+.r-tc{position:absolute;left:28px;bottom:calc(9vh + 16px);z-index:8;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#ff4d4d;transition:opacity .6s}
+.r-tc i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b3b;margin-right:8px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.r-scene{position:absolute;right:28px;top:calc(9vh + 16px);z-index:8;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.24em;color:#cfd8dc;transition:opacity .6s}
+.r-cap{position:absolute;left:0;right:0;top:50%;z-index:8;text-align:center;transform:translateY(-50%);pointer-events:none}
+.r-cap span{display:inline-block;font:900 clamp(30px,5vw,74px)/1.1 Pretendard;letter-spacing:-.04em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.7);opacity:0;transform:translateY(30px) skewX(-8deg);filter:blur(10px);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.2,1),filter .5s}
+.r-cap span.on{opacity:1;transform:none;filter:none}
+.r-cap span.off{opacity:0;transform:translateY(-30px) scale(1.06);filter:blur(12px)}
+.r-cap span em{font-style:normal;color:var(--cy)}
+/* final car */
+.r-car{position:absolute;left:0;top:0;z-index:3;opacity:0;transform:scale(1.08) translateY(30px);transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.r-car img{display:block;width:100%;height:100%}
+.r-car.on{opacity:1;transform:none}
+.r-car .float{position:absolute;inset:0;animation:hover 5s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hub{position:absolute;border:0;background:none;cursor:pointer;border-radius:50%;opacity:0;transform:scale(.4);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.3,1);pointer-events:none}
+.ready .hub{opacity:1;transform:none;pointer-events:auto}
+.hub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hub .spin{transform-origin:100px 100px;animation:spin 16s linear infinite}
+.hub:hover .spin{animation-duration:1.6s}
+.hub:before{content:"";position:absolute;inset:-14%;border-radius:50%;border:2px solid rgba(67,224,224,.9);box-shadow:0 0 24px rgba(67,224,224,.7),inset 0 0 18px rgba(67,224,224,.5);animation:ring 2s ease-out infinite}
+.hub:hover:before{animation-duration:.9s}
+@keyframes ring{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.28)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hub .lbl{position:absolute;left:50%;top:calc(100% + 16px);transform:translateX(-50%);white-space:nowrap;font:800 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(67,224,224,.6);padding:5px 10px;border-radius:14px;pointer-events:none}
+/* slogan */
+.r-slogan{position:absolute;left:0;right:0;top:calc(9vh + 26px);z-index:9;text-align:center;pointer-events:none}
+.r-slogan .ey{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--cy);opacity:0;transform:translateY(10px);transition:.8s}
+.r-slogan h1{font:900 clamp(28px,4.2vw,60px)/1.12 Pretendard;letter-spacing:-.045em;margin-top:12px;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.r-slogan h1 .w{display:inline-block;opacity:0;transform:rotateY(90deg) translateY(10px);transition:opacity .5s,transform .8s cubic-bezier(.2,1,.3,1);transition-delay:calc(var(--i)*70ms + .2s)}
+.r-slogan h1 em{font-style:normal;background:linear-gradient(90deg,#43e0e0,#8ab6ff,#ff6b8b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-slogan p{font-size:14px;color:#b9c3c7;margin-top:12px;opacity:0;transition:opacity 1s 1.4s}
+.final .r-slogan .ey{opacity:1;transform:none}
+.final .r-slogan h1 .w{opacity:1;transform:none}
+.final .r-slogan p{opacity:1}
+.final .r-tc,.final .r-scene{opacity:0}
+.r-hint{position:absolute;left:50%;bottom:22px;z-index:9;transform:translateX(-50%);font:700 13px Pretendard;color:#fff;background:rgba(10,30,34,.7);border:1px solid rgba(67,224,224,.6);padding:10px 18px;border-radius:30px;opacity:0;transition:opacity .8s;white-space:nowrap;box-shadow:0 0 24px rgba(67,224,224,.25)}
+.ready .r-hint{opacity:1}
+.r-skip{position:absolute;right:24px;bottom:calc(9vh + 14px);z-index:10;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.4);padding:9px 15px;border-radius:24px;cursor:pointer}
+.ready .r-skip{display:none}
+.r-replay{position:absolute;right:24px;bottom:18px;z-index:10;font:700 12px 'JetBrains Mono',monospace;color:#cfd8dc;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);padding:9px 15px;border-radius:24px;cursor:pointer;display:none}
+.ready .r-replay{display:block}
+/* top bar */
+.r-tb{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;pointer-events:none}
+.r-tb>*{pointer-events:auto}
+.r-tb .bn{font:400 18px 'Archivo Black',sans-serif;letter-spacing:.04em;color:#fff;text-decoration:none}
+.r-tb .bn b{color:var(--cy);font-weight:400}
+.r-tb nav{display:flex;gap:2px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:4px}
+.r-tb nav a{font:700 11.5px 'JetBrains Mono',monospace;color:#cfd8dc;text-decoration:none;padding:7px 10px;border-radius:20px}
+.r-tb nav a.on{background:var(--cy);color:#001314}
+/* smoke canvas */
+#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
+/* sections */
+.w-sec{position:relative;min-height:100vh;padding:110px 24px 120px;overflow:hidden;background:#060708;border-top:1px solid #121416}
+.w-sec .fog{position:absolute;inset:-20%;pointer-events:none;opacity:.9}
+.w-sec .fog i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.38;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(8%,-6%) scale(1.25)}}
+.w-in{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+.w-emb{position:sticky;top:120px;width:300px;height:300px}
+.w-emb svg{width:100%;height:100%}
+.w-emb .spin{transform-origin:100px 100px;animation:spin 22s linear infinite}
+.w-emb:after{content:"";position:absolute;inset:-8%;border-radius:50%;border:1px dashed rgba(255,255,255,.18);animation:spin 40s linear infinite reverse}
+.smk{opacity:0;filter:blur(14px);transform:translateY(24px) scale(.98);letter-spacing:.08em;transition:opacity 1.1s,filter 1.4s,transform 1.2s cubic-bezier(.2,.8,.2,1),letter-spacing 1.4s}
+.w-sec.in .smk{opacity:1;filter:none;transform:none;letter-spacing:normal}
+.w-k{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.24em;color:var(--c2)}
+.w-h{font:900 clamp(30px,4vw,54px)/1.12 Pretendard;letter-spacing:-.045em;margin-top:14px}
+.w-h .ch{display:inline-block;opacity:0;filter:blur(12px);transform:translate(var(--dx),var(--dy)) scale(1.4);transition:opacity .9s,filter 1.2s,transform 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d)}
+.w-sec.in .w-h .ch{opacity:1;filter:none;transform:none}
+.w-ld{font-size:17px;line-height:1.75;color:#b8bfc2;margin-top:18px;max-width:640px}
+.w-spec{margin-top:26px;border-top:1px solid #23272a}
+.w-spec div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #1a1d1f;font-size:14.5px;line-height:1.55}
+.w-spec dt{font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#7d878b;padding-top:3px}
+.w-items{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:26px}
+.w-items figure{background:#f1f1ef;border-radius:10px;padding:6px;cursor:zoom-in}
+.w-items img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fff;border-radius:6px}
+.w-items figcaption{font:600 10.5px/1.3 Pretendard;color:#333;text-align:center;margin-top:5px}
+.w-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.w-act a{font:800 13px Pretendard;text-decoration:none;cursor:pointer;padding:11px 16px;border-radius:24px;background:var(--cy);color:#001314}
+.w-act a.g{background:transparent;color:#d6dde0;border:1px solid #3a4246}
+.w-engine{background:#0b0d0e;min-height:0;padding-bottom:70px}
+.w-engine .w-in{grid-template-columns:1fr}
+.eng2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.eng2 button{text-align:left;border:1px solid #23292c;background:#101315;border-radius:16px;padding:20px;color:#eceae6;cursor:pointer;font:inherit}
+.eng2 button b{font:700 11px 'JetBrains Mono',monospace;color:var(--cy);letter-spacing:.14em}
+.eng2 button span{display:block;font:800 19px/1.35 Pretendard;margin-top:8px}
+.eng2 button i{display:block;font-style:normal;font-size:13.5px;color:#9aa4a8;margin-top:6px;line-height:1.6}
+.w-note{max-width:1120px;margin:40px auto 0;font-size:11.5px;color:#5f686c;line-height:1.7;position:relative}
+/* dock */
+.dock{position:fixed;left:50%;bottom:18px;z-index:45;transform:translate(-50%,140%);display:flex;align-items:center;gap:10px;background:rgba(8,12,14,.82);backdrop-filter:blur(12px);border:1px solid rgba(67,224,224,.35);border-radius:40px;padding:8px 10px 8px 18px;box-shadow:0 14px 40px rgba(0,0,0,.6);transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.dock.on{transform:translate(-50%,0)}
+.dock .t{font:800 12.5px Pretendard;color:#e6eef0;white-space:nowrap;margin-right:4px}
+.dock .t b{display:block;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--cy)}
+.dock button.m{width:50px;height:50px;border-radius:50%;border:0;background:none;cursor:pointer;position:relative;transition:transform .25s}
+.dock button.m svg{width:100%;height:100%}
+.dock button.m:hover{transform:scale(1.12) rotate(-20deg)}
+.dock button.m.cur{box-shadow:0 0 0 2px var(--cy),0 0 18px rgba(67,224,224,.6)}
+.dock button.up{font:700 11px 'JetBrains Mono',monospace;color:#cfd8dc;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:10px 12px;cursor:pointer;white-space:nowrap}
+/*__CASECSS__*/
+.case .panel{color:var(--ink);text-align:left}
+.lg{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:6px;line-height:0;vertical-align:middle}.lg img{width:auto;display:block}
+@media(max-width:860px){
+ .r-tb nav{display:none}.r-tb{padding:12px 14px}
+ .film .r-bar{height:7vh}
+ .r-slogan{top:calc(7vh + 18px);padding:0 14px}
+ .r-slogan h1{font-size:25px}.r-slogan p{font-size:12px}
+ .r-hint{font-size:11px;bottom:70px;white-space:normal;width:88%;text-align:center}
+ .r-replay{bottom:18px}
+ .r-skip{bottom:calc(7vh + 12px)}
+ .r-tc{bottom:calc(7vh + 12px);left:14px}
+ .hub .lbl{font-size:9px;padding:3px 7px;top:calc(100% + 8px)}
+ .w-in{grid-template-columns:1fr;gap:20px}
+ .w-emb{position:relative;top:0;width:170px;height:170px}
+ .w-items{grid-template-columns:repeat(3,1fr)}
+ .eng2{grid-template-columns:1fr}
+ .dock{padding:6px 8px 6px 12px;gap:6px}.dock .t{font-size:11px}.dock button.m{width:40px;height:40px}.dock button.up{padding:8px 9px;font-size:10px}
+}
+/* ===== side-view roadster, upright wheels, thrusters ===== */
+.r-car img{-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 40%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 40%,#000 62%,transparent 100%)}
+.fire .r-car.on{transform:translateY(-16px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.hub{transform:scale(.6)}
+.hub:before{inset:-6%;border-width:2px}
+.hub .wh{position:absolute;inset:0;border-radius:50%;filter:drop-shadow(0 0 10px rgba(67,224,224,.55))}
+.hub .wh svg{width:100%;height:100%;display:block}
+.hub .wh.roll{animation:roll .8s cubic-bezier(.5,0,.3,1)}
+@keyframes roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.hub.hit .wh{animation:hit .5s ease-out}
+@keyframes hit{0%{transform:scale(1);filter:brightness(2) drop-shadow(0 0 30px #43e0e0)}100%{transform:scale(1)}}
+.hub .lbl{top:calc(100% + 12px)}
+.hub .tg{position:absolute;left:50%;top:calc(100% + 44px);transform:translateX(-50%);white-space:nowrap;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.18em;color:rgba(190,235,235,.75);opacity:0;transition:opacity .6s .5s}
+.ready .hub .tg{opacity:1}
+.nz{position:absolute;width:var(--nz,40px);height:0;transform:translateX(-50%);pointer-events:none;z-index:2}
+.r-hint{z-index:40}
+.nz .jet{position:absolute;left:50%;top:0;width:62%;height:10px;transform:translateX(-50%);transform-origin:50% 0;border-radius:45% 45% 50% 50%/8% 8% 92% 92%;background:linear-gradient(to bottom,#ffffff 0%,#dcffff 18%,rgba(120,240,240,.85) 45%,rgba(67,224,224,.35) 75%,rgba(67,224,224,0) 100%);filter:blur(1.2px);box-shadow:0 0 22px 6px rgba(67,224,224,.45);opacity:.75;transition:height .35s cubic-bezier(.2,.8,.2,1),width .35s,opacity .3s}
+.ready .nz .jet{height:calc(var(--nz,40px)*.55)}
+.fire .nz .jet{height:var(--jet,300px);width:88%;opacity:1;animation:flick .07s linear infinite alternate}
+@keyframes flick{0%{transform:translateX(-50%) scaleX(1)}100%{transform:translateX(-50%) scaleX(.86) scaleY(.97)}}
+.nz .glow{position:absolute;left:50%;top:-6px;width:180%;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,rgba(140,255,255,.75),rgba(67,224,224,0) 65%);opacity:.5;transition:opacity .3s}
+.fire .nz .glow{opacity:1}
+.fire .r-shade{opacity:.4}
+.r-hint{display:flex;align-items:center;gap:14px;padding:8px 10px 8px 20px;white-space:nowrap}
+.r-hint .ht{font:700 13px Pretendard}
+#pick{display:flex;gap:6px}
+#pick .pk{position:relative;width:46px;height:46px;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;transition:transform .25s}
+#pick .pk svg{width:100%;height:100%;display:block}
+#pick .pk:hover{transform:scale(1.15)}#pick .pk svg{transition:transform .4s}#pick .pk:hover svg{transform:rotate(-30deg)}
+#pick .pk span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:800 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#fff;background:rgba(0,0,0,.75);padding:3px 7px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+#pick .pk:hover span{opacity:1}
+@media(max-width:860px){
+ .r-hint{flex-direction:column;gap:8px;padding:10px 12px;border-radius:20px}
+ .r-hint .ht{font-size:11px;white-space:normal}
+ #pick .pk{width:42px;height:42px}
+ .hub .tg{display:none}
+ .hub .lbl{font-size:8.5px;padding:2px 6px;top:calc(100% + 6px)}
+}
+</style>
+</head>
+<body>
+<header class="r-tb"><a class="bn" href="#">CSM <b>360°</b></a>
+<nav><a href="../">v1 쇼룸</a><a href="../v2/">v2 트랜스포머</a><a href="../v3/">v3 퍼즐</a><a href="../v4/">v4 기프트</a><a href="../v5/">v5 에볼루션</a><a class="on" href="./">v6 로드스터</a><a href="#csm-editions">ALL ↓</a></nav></header>
+
+<section class="r-hero" id="hero">
+ <video class="r-vid" id="va" src="assets/intro_a.mp4" muted playsinline preload="auto"></video>
+ <video class="r-vid" id="vb" src="assets/intro_b.mp4" muted playsinline preload="auto"></video>
+ <div class="r-car" id="car"><div class="float" id="carf"><img src="assets/car_side.jpg" alt="추진 노즐로 공중에 뜬 로드스터, 바퀴 휠캡에 브랜드 엠블럼"></div></div>
+ <div class="r-shade"></div>
+ <div class="r-bar t"></div><div class="r-bar b"></div>
+ <div class="r-flash" id="flash"></div>
+ <div class="r-tc" id="tc"><i></i>REC <span id="tcv">00:00:00</span></div>
+ <div class="r-scene" id="scn">SCENE 01 · THINK 360°</div>
+ <div class="r-cap"><span id="c1">남들이 <em>보지 않는</em> 각도에서</span></div>
+ <div class="r-cap"><span id="c2">생각을 <em>360°</em> 돌리고</span></div>
+ <div class="r-cap"><span id="c3">아무도 생각하지 않은 것을</span></div>
+ <div class="r-cap"><span id="c4">모두가 <em>생각하게</em> 만듭니다</span></div>
+ <div class="r-slogan"><div class="ey">THINK 360° · 로드스터처럼, 생각을 한 바퀴 돌립니다</div><h1 id="sl"></h1><p>남들이 지나친 각도에서 시작해, 남들이 찾게 되는 상품으로 · 상품기획자 최성민</p></div>
+ <div class="r-hint"><span class="ht">◎ 휠캡을 누르면 시동이 걸리고, 연기 속에서 경력이 나옵니다</span><div id="pick"></div></div>
+ <button class="r-skip" id="skip">SKIP ›</button>
+ <button class="r-replay" id="replay">↺ 영상 다시 보기</button>
+</section>
+
+<div id="secs"></div>
+
+<section class="w-sec w-engine" id="engine"><div class="fog"><i style="left:10%;top:20%;width:50%;height:60%;background:#1d3a3f"></i><i style="right:0;top:40%;width:40%;height:50%;background:#2a1d2b;animation-delay:-6s"></i></div>
+ <div class="w-in"><div>
+  <div class="w-k smk" style="--c2:#43e0e0">ENGINE · 2026 – 현재 · 라이브오랄스</div>
+  <h2 class="w-h" data-split>네 바퀴를 굴리는 엔진</h2>
+  <p class="w-ld smk">지금은 구강케어 브랜드에서 신제품을 맡고, 반복 업무를 시스템으로 바꾸는 일을 함께 하고 있습니다.</p>
+  <div class="eng2 smk"><button data-case="oral"><b>ORAL CARE · 2026</b><span>구강케어 신제품 PM 9개 라인</span><i>제조사 발굴부터 양산 감리, 허가·표시사항까지 신제품을 책임집니다.</i></button><button data-case="ai"><b>AI WORKFLOW · 2026</b><span>AI로 일하는 상품기획</span><i>사내 업무 자동화 21건, AI 업무 포털 77개 기능을 직접 만들었습니다.</i></button></div>
+ </div></div>
+ <p class="w-note">각 로고는 해당 브랜드의 상표이며 협업·납품·입점 이력을 나타내기 위해 휠캡 엠블럼으로 표시했습니다. 도입부 실사 영상은 Pexels 무료 라이선스 영상(@themoonrunnerrs)이며, 공중에 뜬 로드스터 이미지는 AI로 생성했습니다. 제품 사진은 각 프로젝트 원본 자료와 공식몰 이미지입니다.</p>
+</section>
+
+<canvas id="smoke"></canvas>
+<div class="dock" id="dock"><span class="t"><b>WHEELS</b>다른 바퀴 눌러보기</span><span id="dockW" style="display:flex;gap:6px"></span><button class="up" id="toCar">↑ 차로</button></div>
+<div class="case" id="case"><div class="bg" data-close></div><div class="panel" id="panel"></div></div>
+<div id="lb" style="position:fixed;inset:0;background:rgba(8,8,8,.92);z-index:250;display:none;align-items:center;justify-content:center;cursor:zoom-out"><img alt="" style="max-width:92vw;max-height:88vh;border-radius:8px;background:#fff"></div>
+
+<script>
+function I(k){return '../img/'+k+'.jpg'}
+/*__CASEJS1__*/
+/*__P__*/
+P.forEach(function(x){if(x.id==='oy'){x.img='p_gel';if(x.gal)x.gal.sort(function(a,c){return (a[0]==='p_gel'?-1:0)-(c[0]==='p_gel'?-1:0)})}});
+/*__WIDGET__*/
+/*__CASEJS2__*/
+
+// ===== wheel data (side-view car_side.jpg 1672x941) =====
+var IMGW=1672,IMGH=941,CARBOX=[190,160,1485,500];
+var WH=[
+ {id:'genesis',n:'GENESIS',no:'01',yr:'2023',co:'오토앤',ring:'GENESIS · BOUTIQUE COLLECTION · AUTOEN · 2023 · ',c:'#151517',c2:'#d9d4cc',sym:'assets/s_genesis.png',sw:.70,sh:.30,
+  title:'제네시스 BL 굿즈 제안 → 컬렉션 제작',lead:'국내 브랜드 부티크 품목을 전수 비교해 빈 카테고리를 찾고, 3개 축으로 제안해 실제 부티크 상품 제작까지 이어갔습니다.',
+  spec:[['MODEL','제네시스 부티크 굿즈 컬렉션'],['PERIOD','2023.04 – 2023.07'],['CLIENT','제네시스 (현대자동차)'],['ROLE','시장·경쟁사 분석, 품목 기획, 제안, 제작'],['INSIGHT','경쟁사 대비 1/4 수준이던 굿즈 수 → Essential · VIP · Sustainable 3축 제안'],['OUTPUT','업사이클링 카드 지갑 6컬러 등 오토앤 제조 가죽 소품·굿즈 부티크 등록']],
+  items:[['g_70','가죽 스마트폰 카드 지갑'],['g_72','마그마 에디션 카드 지갑'],['g_92','가죽 명함 지갑'],['g_116','인슐레이트 컵'],['g_59','로고 패턴 담요'],['g_wallets','업사이클링 카드 지갑']],cases:[['genesis','케이스 자세히 보기'],['more','브랜드 확장 기획']]},
+ {id:'hyundai',n:'HYUNDAI',no:'02',yr:'2023',co:'오토앤',ring:'HYUNDAI · RE:STYLE · UPCYCLED KEYRINGS · 2023 · ',c:'#002c5f',c2:'#8ab6ff',sym:'assets/s_hyundai.png',sw:.60,sh:.32,
+  title:'현대컬렉션 아이템 기획 · 리스타일 키링 제작',lead:'2023 시즌 굿즈 후보 12개 품목의 Feasibility를 검토해 제안하고, 굿디자인 2024 선정 리스타일 컬렉션의 업사이클링 가죽 키링 4종을 제작했습니다.',
+  spec:[['MODEL','현대컬렉션 \'23 아이템 · Re:Style 키링'],['PERIOD','2023'],['CLIENT','현대자동차 (현대컬렉션)'],['ROLE','품목 소싱·실현 가능성 검토, 가죽 키링 4종 제작'],['SCOPE','12개 품목 (소싱 4 · 그래픽 변경 6 · 신규 디자인 2)'],['AWARD','굿디자인 어워드 2024 리사이클링 부문 선정 컬렉션']],
+  items:[['rs_199','가죽 파우치 키링'],['rs_200','가죽 키링'],['rs_201','가죽 필통 키링'],['rs_202','가죽 테슬 키링'],['hc_wine_leather','신규 디자인안 · 가죽 와인가방'],['hc_wine_felt','신규 디자인안 · 펠트 와인가방']],cases:[['restyle','리스타일 키링'],['hcol','현대컬렉션 \'23 기획']]},
+ {id:'oliveyoung',n:'OLIVE YOUNG',no:'03',yr:'2026',co:'라이브오랄스',ring:'OLIVE YOUNG US · 6 SKU · LIVEORALS · 2026 · ',c:'#6f9a1f',c2:'#e4f7b0',sym:'assets/s_oliveyoung.png',sw:.46,sh:.46,
+  title:'치아미백제 · 올리브영 US 입점 6 SKU',lead:'치아미백 젤 키트를 포함한 6개 SKU의 올리브영 US 입점을 대행사 없이 규제·라벨·통관·물류까지 직접 마무리했습니다.',
+  spec:[['MODEL','치아미백 젤 키트 포함 6 SKU'],['PERIOD','2026.06 – 2026.11'],['CHANNEL','올리브영 US'],['ROLE','입점 요건 대응, MD 협의, 통관·물류 실무'],['PROCESS','SKU별 24개 항목 체크리스트 · FDA 시설등록·제품 리스팅 직접 제출 · 영문 오버라벨'],['RESULT','2026.11 미국 물류센터 입고 (대행사 없이)']],
+  items:[['p_gel','치아미백 젤 키트'],['p_whit','치약'],['p_brush','칫솔']],cases:[['oy','케이스 자세히 보기'],['oral','구강케어 9개 라인']]},
+ {id:'pba',n:'PBA',no:'04',yr:'2018 – 22',co:'와우플랫폼유니버스',ring:'PBA TOUR · CENTO GEAR · 70+ ITEMS · 2018–2022 · ',c:'#0e4b82',c2:'#ff9ab0',sym:'assets/s_pba.png',sw:.56,sh:.44,
+  title:'PBA 공식 기어 CENTO 라인업 70여 종',lead:'프로선수 자문과 수요조사로 스펙을 정하고, 중국·국내 제조처를 직접 발굴해 큐부터 소모품까지 70여 종을 만들었습니다.',
+  spec:[['MODEL','CENTO (PBA GEAR Special Edition)'],['PERIOD','2018.11 – 2022.06'],['ROLE','상품기획·제품개발 총괄'],['LINEUP','큐 · 쵸크 케이스 · 그립 · 팁 등 70여 종'],['DESIGN','20·50자루 한정판, 고유 넘버 각인 금속 워런티 카드'],['MAKING','중국·국내 제조처 발굴, CNC 금속 가공·성형·실리콘 사출 감리']],
+  items:[['c_cue1','한정판 큐 A'],['c_cue2','한정판 큐 B'],['c_cue3','중급자용 큐'],['c_box','선골 패키지'],['c_tip','팁 패키지'],['c_joint','조인트 캡']],cases:[['cento','케이스 자세히 보기']]}
+];
+// two upright wheels: rear (past) and front (next)
+var SLOT=[{x:400.3,y:379.9,r:97,list:[3,0],tag:'REAR · 2018 → 2023'},{x:1268.7,y:380.9,r:97,list:[1,2],tag:'FRONT · 2023 → 2026'}];
+var NOZ=[[573,478],[834,478],[1096,478]];
+function slotOf(i){return SLOT[0].list.indexOf(i)>=0?0:1}
+// hubcap: round logo + English text wrapped 360 degrees
+function hubSVG(w,uid){var s=w.sw*200,h=w.sh*200;
+ return '<svg viewBox="0 0 200 200"><defs><radialGradient id="g'+uid+'" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".35" stop-color="'+w.c+'" stop-opacity=".92"/><stop offset="1" stop-color="'+w.c+'"/></radialGradient>'+
+ '<mask id="m'+uid+'" maskContentUnits="userSpaceOnUse"><rect width="200" height="200" fill="black"/><image href="'+w.sym+'" x="'+(100-s/2)+'" y="'+(100-h/2)+'" width="'+s+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/></mask>'+
+ '<path id="p'+uid+'" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>'+
+ '<circle cx="100" cy="100" r="98" fill="url(#g'+uid+')"/>'+
+ '<circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"/>'+
+ '<circle cx="100" cy="100" r="66" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>'+
+ '<g class="spin"><text font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="'+w.c2+'"><textPath href="#p'+uid+'" textLength="492" lengthAdjust="spacing">'+w.ring+'</textPath></text></g>'+
+ '<rect x="15" y="15" width="170" height="170" fill="rgba(0,0,0,.55)" mask="url(#m'+uid+')" transform="translate(1.2,1.6)"/>'+
+ '<rect x="15" y="15" width="170" height="170" fill="#ffffff" mask="url(#m'+uid+')"/></svg>'}
+
+// ===== build car: wheels + nozzles =====
+var car=document.getElementById('car'),carf=document.getElementById('carf'),hero=document.getElementById('hero');
+var hubs=SLOT.map(function(sl,k){var b=document.createElement('button');b.className='hub';b.dataset.k=k;var d=sl.r*2*.93;
+ b.style.left=((sl.x-d/2)/IMGW*100)+'%';b.style.top=((sl.y-d/2)/IMGH*100)+'%';b.style.width=(d/IMGW*100)+'%';b.style.height=(d/IMGH*100)+'%';
+ b.innerHTML='<div class="wh"></div><span class="lbl"></span><span class="tg">'+sl.tag+'</span>';b.onclick=function(){launch(sl.list[sl.on])};carf.appendChild(b);sl.on=0;sl.el=b;setHub(k,0);return b});
+function setHub(k,j){var sl=SLOT[k],w=WH[sl.list[j]];sl.on=j;sl.el.querySelector('.wh').innerHTML=hubSVG(w,'h'+k+'_'+j);sl.el.querySelector('.lbl').textContent=w.no+' · '+w.n;sl.el.setAttribute('aria-label',w.n+' 휠캡')}
+function roll(k,j,cb){var sl=SLOT[k];if(sl.on===j){cb&&cb();return}var wh=sl.el.querySelector('.wh');wh.classList.remove('roll');void wh.offsetWidth;wh.classList.add('roll');
+ setTimeout(function(){setHub(k,j)},380);setTimeout(function(){wh.classList.remove('roll');cb&&cb()},800)}
+var nzEls=NOZ.map(function(n){var e=document.createElement('div');e.className='nz';e.style.left=(n[0]/IMGW*100)+'%';e.style.top=(n[1]/IMGH*100)+'%';e.innerHTML='<i class="jet"></i><i class="glow"></i>';carf.appendChild(e);return e});
+var SC=1;
+function layout(){var W=hero.clientWidth,H=hero.clientHeight,mob=W<860,cw=CARBOX[2]-CARBOX[0],ch=CARBOX[3]-CARBOX[1];
+ SC=mob?Math.min(W*.94/cw,H*.2/ch):Math.min(W*.66/cw,H*.37/ch);var bw=IMGW*SC,bh=IMGH*SC,top=mob?H*.36:Math.max(H*.36,280);
+ car.style.width=bw+'px';car.style.height=bh+'px';car.style.left=(W/2-(CARBOX[0]+cw/2)*SC)+'px';car.style.top=(top-CARBOX[1]*SC)+'px';
+ hero.style.setProperty('--nz',(60*SC)+'px');hero.style.setProperty('--jet',Math.max(140,H-(top+(478-CARBOX[1])*SC)-30)+'px')}
+layout();addEventListener('resize',layout);
+
+// ===== slogan words =====
+(function(){var L=['아무도','생각하지','않은','제품을,','<br>','모두가','<em>떠올리는</em>','제품으로.'],i=0;document.getElementById('sl').innerHTML=L.map(function(w){return w==='<br>'?'<br>':'<span class="w" style="--i:'+(i++)+'">'+w+'</span> '}).join('')})();
+// picker row (all 4 hubcaps)
+var pick=document.getElementById('pick');
+pick.innerHTML=[3,0,1,2].map(function(i){var w=WH[i];return '<button class="pk" data-i="'+i+'" title="'+w.n+'">'+hubSVG(w,'k'+i)+'<span>'+w.n+'</span></button>'}).join('');
+pick.addEventListener('click',function(e){var b=e.target.closest('.pk');if(b)launch(+b.dataset.i)});
+
+// ===== intro film =====
+var va=document.getElementById('va'),vb=document.getElementById('vb'),flash=document.getElementById('flash'),timers=[],tcStart=0,tcRaf=0,state='film';
+function T(ms,fn){timers.push(setTimeout(fn,ms))}
+function cap(id,on){var el=document.getElementById(id);if(on){el.classList.remove('off');el.classList.add('on')}else{el.classList.remove('on');el.classList.add('off')}}
+function boom(){flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');shake()}
+function shake(){hero.classList.remove('shake');void hero.offsetWidth;hero.classList.add('shake')}
+function tc(){var t=(performance.now()-tcStart)/1000,f=Math.floor((t%1)*24);document.getElementById('tcv').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(f).padStart(2,'0');tcRaf=requestAnimationFrame(tc)}
+function film(){state='film';hero.classList.remove('final','ready');car.classList.remove('on');['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on','off')});
+ hero.classList.add('film');tcStart=performance.now();cancelAnimationFrame(tcRaf);tc();
+ va.currentTime=0;va.playbackRate=1;vb.classList.remove('on','zoom');va.classList.add('on');va.play().catch(function(){});T(30,function(){va.classList.add('zoom')});
+ T(700,function(){cap('c1',1)});T(2500,function(){cap('c1',0);va.playbackRate=.55});T(2700,function(){cap('c2',1)});
+ T(5000,function(){cap('c2',0);boom();document.getElementById('scn').textContent='SCENE 02 · TURN THE WHEEL';vb.currentTime=0;vb.classList.add('on');vb.play().catch(function(){});T(30,function(){vb.classList.add('zoom')});va.classList.remove('on')});
+ T(5500,function(){cap('c3',1)});T(7300,function(){cap('c3',0);vb.playbackRate=.6});T(7500,function(){cap('c4',1)});
+ T(9600,function(){cap('c4',0);finale()})}
+function finale(){timers.forEach(clearTimeout);timers=[];boom();state='final';['c1','c2','c3','c4'].forEach(function(c){var e=document.getElementById(c);e.classList.remove('on');e.classList.add('off')});
+ va.classList.remove('on');vb.classList.remove('on');setTimeout(function(){va.pause();vb.pause()},600);
+ car.classList.add('on');hero.classList.add('final');setTimeout(function(){fire(1100,.7)},500);
+ setTimeout(function(){hero.classList.add('ready');cancelAnimationFrame(tcRaf);startCycle()},1500)}
+document.getElementById('skip').onclick=finale;document.getElementById('replay').onclick=function(){scrollTo({top:0});film()};
+
+// ===== smoke engine (sprite particles) =====
+var cv=document.getElementById('smoke'),cx=cv.getContext('2d'),parts=[],sRaf=0,DPR=Math.min(2,devicePixelRatio||1);
+function rs(){cv.width=innerWidth*DPR;cv.height=innerHeight*DPR}rs();addEventListener('resize',rs);
+function mkSprite(cy){var c=document.createElement('canvas');c.width=c.height=160;var g=c.getContext('2d');
+ for(var k=0;k<34;k++){var a=Math.random()*Math.PI*2,d=Math.pow(Math.random(),.7)*42,x=80+Math.cos(a)*d,y=80+Math.sin(a)*d*.85,r=12+Math.random()*26,v=168+Math.round(Math.random()*80),gr=g.createRadialGradient(x-r*.25,y-r*.3,r*.1,x,y,r);
+  var col=cy?[Math.round(v*.9),Math.min(255,v+8),Math.min(255,v+10)]:[v,v+4>255?255:v+4,v+7>255?255:v+7];
+  gr.addColorStop(0,'rgba('+col+',.55)');gr.addColorStop(.6,'rgba('+col+',.32)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ g.globalCompositeOperation='destination-in';var m=g.createRadialGradient(80,80,40,80,80,80);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,160,160);return c}
+var SPR=[mkSprite(0),mkSprite(0),mkSprite(0),mkSprite(0)],SPRC=[mkSprite(1),mkSprite(1)];
+function nozPts(){return nzEls.map(function(e){var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2+scrollY]})}
+function floorY(){return hero.offsetTop+hero.offsetHeight-16}
+// jet smoke (page-anchored): dense & narrow at the nozzle, widening with distance, spreading sideways along the floor
+function jet(x,y,n,pow){var sc=Math.max(.6,innerHeight/900);for(var i=0;i<n;i++){parts.push({t:'j',x:x+(Math.random()-.5)*6,y:y+Math.random()*4,ox:x,oy:y,vx:(Math.random()-.5)*1.2,vy:(10+Math.random()*10)*pow*sc,r0:4+Math.random()*5,r:6,life:0,max:120+Math.random()*110,a:(.5+Math.random()*.35)*Math.min(1,pow+.15),s:(Math.random()*4)|0,rot:Math.random()*6.28,vr:(Math.random()-.5)*.04,spread:false})}kick()}
+// curtain (viewport-anchored) that rises while the page scrolls down
+function blanket(n){var W=innerWidth,H=innerHeight;for(var i=0;i<n;i++){parts.push({t:'b',fix:1,x:Math.random()*W,y:H+40+Math.random()*120,vx:(Math.random()-.5)*1.4,vy:-(3+Math.random()*4.5),r:110+Math.random()*170,gr:1+Math.random()*1.4,life:0,max:95+Math.random()*55,a:.42+Math.random()*.22,s:(Math.random()*4)|0,rot:Math.random()*6.28,vr:(Math.random()-.5)*.012})}kick()}
+function kick(){if(!sRaf)sRaf=requestAnimationFrame(sLoop)}
+function sLoop(){var d=DPR,H=innerHeight,sy=scrollY,fl=floorY();cx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(function(p){return p.life<p.max&&(p.fix||(p.y-sy>-900&&p.y-sy<H+900))});
+ for(var i=0;i<parts.length;i++){var p=parts[i];p.life++;p.rot+=p.vr;
+  if(p.t==='j'){if(!p.spread){p.vy*=.975;p.vx*=.99;var dist=p.y-p.oy,mk=innerWidth<860?.5:1;p.r=p.r0+(dist*.36+p.life*.22)*mk;
+     if(p.y+p.r*.3>=fl||p.vy<1){p.spread=true;var dir=p.x<p.ox?-1:(p.x>p.ox?1:(Math.random()<.5?-1:1));p.vx=dir*(3+Math.random()*8);p.vy=-(.3+Math.random()*1.3)}}
+   else{p.vx*=.982;p.vy=p.vy*.99-.015;p.r+=innerWidth<860?.9:1.7}
+  }else{p.vx*=.995;p.vy*=.982;p.r+=p.gr}
+  p.x+=p.vx;p.y+=p.vy;var yy=p.fix?p.y:p.y-sy;if(yy+p.r*1.4<0||yy-p.r*1.4>H)continue;
+  var fi=Math.min(1,p.life/(p.t==='j'?2:14)),fo=1-p.life/p.max,al=p.a*fi*fo*(p.t==='j'?1:fo);if(al<.004)continue;
+  var img=(p.t==='j'&&!p.spread&&p.life<7)?SPRC[p.s%2]:SPR[p.s];
+  cx.globalAlpha=Math.min(1,al);cx.save();cx.translate(p.x*d,yy*d);cx.rotate(p.rot);var R=p.r*d*1.35;cx.drawImage(img,-R,-R,R*2,R*2);cx.restore()}
+ cx.globalAlpha=1;
+ if(state==='final'&&!busy&&!document.hidden&&sy<H*.8&&Math.random()<.6){nozPts().forEach(function(q){if(Math.random()<.45)parts.push({t:'j',x:q[0]+(Math.random()-.5)*5,y:q[1],ox:q[0],oy:q[1],vx:(Math.random()-.5)*.7,vy:3.5+Math.random()*3,r0:3,r:4,life:0,max:80+Math.random()*60,a:.2,s:(Math.random()*4)|0,rot:Math.random()*6.28,vr:(Math.random()-.5)*.03,spread:false})})}
+ sRaf=(parts.length||state==='final')?requestAnimationFrame(sLoop):0;if(!sRaf)cx.clearRect(0,0,cv.width,cv.height)}
+// thrusters fire
+var busy=false;
+function fire(ms,pow){pow=pow||1;hero.classList.add('fire');var t0=performance.now();
+ (function emit(){var el=performance.now()-t0;if(el>ms){hero.classList.remove('fire');return}var pts=nozPts();pts.forEach(function(q){jet(q[0],q[1],Math.max(1,Math.round(5*pow*(innerWidth<860?.45:1))),pow)});requestAnimationFrame(emit)})()}
+// own scroll tween so smoke & scroll stay in sync
+function tweenScroll(y,ms,cb){var y0=scrollY,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+(y-y0)*e);if(k<1)requestAnimationFrame(st);else cb&&cb()})()}
+
+// ===== sections =====
+var secs=document.getElementById('secs');
+var FOG=[['#1c1c22','#3a3530'],['#0b2a55','#1b3d7a'],['#2f4a12','#55702a'],['#0e3a66','#5a1a33']];
+secs.innerHTML=WH.map(function(w,i){return '<section class="w-sec" id="w-'+w.id+'" style="--c2:'+w.c2+'"><div class="fog"><i style="left:-5%;top:10%;width:55%;height:60%;background:'+FOG[i][0]+'"></i><i style="right:-10%;top:35%;width:55%;height:60%;background:'+FOG[i][1]+';animation-delay:-7s"></i><i style="left:30%;bottom:-10%;width:50%;height:50%;background:#2a2f33;animation-delay:-12s"></i></div>'+
+ '<div class="w-in"><div class="w-emb smk">'+hubSVG(w,'s'+i)+'</div><div>'+
+ '<div class="w-k smk">WHEEL '+w.no+' · '+w.n+' · '+w.yr+' · '+w.co+'</div><h2 class="w-h" data-split>'+w.title+'</h2><p class="w-ld smk">'+w.lead+'</p>'+
+ '<dl class="w-spec smk">'+w.spec.map(function(s){return '<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>'}).join('')+'</dl>'+
+ '<div class="w-items smk">'+w.items.map(function(it){return '<figure data-src="'+I(it[0])+'"><img src="'+I(it[0])+'" alt="" loading="lazy"><figcaption>'+it[1]+'</figcaption></figure>'}).join('')+'</div>'+
+ '<div class="w-act smk">'+w.cases.map(function(c,k){return '<a class="'+(k?'g':'')+'" data-case="'+c[0]+'">'+c[1]+' ↗</a>'}).join('')+'</div></div></div></section>'}).join('');
+document.querySelectorAll('[data-split]').forEach(function(h){var k=0;h.innerHTML=h.textContent.split(' ').map(function(wd){return '<span style="display:inline-block;white-space:nowrap">'+wd.split('').map(function(ch){k++;return '<span class="ch" style="--dx:'+((Math.random()-.5)*60).toFixed(0)+'px;--dy:'+((Math.random()-.2)*-50).toFixed(0)+'px;--d:'+(k*28+Math.random()*120).toFixed(0)+'ms">'+ch+'</span>'}).join('')+'</span>'}).join(' ')});
+var hold=null;
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&en.target!==hold)en.target.classList.add('in')})},{threshold:.18});
+document.querySelectorAll('.w-sec').forEach(function(s){io.observe(s)});
+
+// ===== launch: wheel -> thrusters -> smoke rolls down the page -> career appears =====
+var cur=-1;
+function launch(i){if(busy)return;busy=true;stopCycle();var k=slotOf(i),j=SLOT[k].list.indexOf(i);
+ if(scrollY>innerHeight*.5){smokeTo(i);return}
+ roll(k,j,function(){SLOT[k].el.classList.add('hit');shake();fire(1500,1);setTimeout(function(){SLOT[k].el.classList.remove('hit')},900);setTimeout(function(){smokeTo(i)},1350)})}
+function smokeTo(i){cur=i;markDock();var s=document.getElementById('w-'+WH[i].id);hold=s;s.classList.remove('in');
+ blanket(18);var n=0,bi=setInterval(function(){blanket(7);if(++n>7)clearInterval(bi)},110);
+ tweenScroll(s.getBoundingClientRect().top+scrollY,1500,function(){setTimeout(function(){hold=null;s.classList.add('in');busy=false},250)})}
+// auto roll the hubcaps so all four brands show up
+var cyc=0,cycT=0;
+function startCycle(){stopCycle();cycT=setInterval(function(){if(busy||document.hidden||scrollY>innerHeight*.5)return;var k=cyc%2;cyc++;roll(k,(SLOT[k].on+1)%2)},2600)}
+function stopCycle(){clearInterval(cycT)}
+// dock
+var dock=document.getElementById('dock'),dockW=document.getElementById('dockW');
+dockW.innerHTML=WH.map(function(w,i){return '<button class="m" data-i="'+i+'" title="'+w.n+'">'+hubSVG(w,'d'+i)+'</button>'}).join('');
+dockW.addEventListener('click',function(e){var b=e.target.closest('button.m');if(!b||busy)return;busy=true;smokeTo(+b.dataset.i)});
+document.getElementById('toCar').onclick=function(){tweenScroll(0,1100,function(){startCycle()})};
+function markDock(){[].forEach.call(dockW.children,function(b,k){b.classList.toggle('cur',+b.dataset.i===cur)})}
+addEventListener('scroll',function(){var h=hero.offsetHeight;dock.classList.toggle('on',scrollY>h*.55);
+ var ft=document.getElementById('csm-editions');if(ft&&ft.getBoundingClientRect().top<innerHeight-40)dock.classList.remove('on');
+ if(!busy)WH.forEach(function(w,i){var s=document.getElementById('w-'+w.id),r=s.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5&&cur!==i){cur=i;markDock()}})},{passive:true});
+// clicks
+document.addEventListener('click',function(e){var a=e.target.closest('[data-case]');if(a){openCase(a.dataset.case);return}
+ if(e.target.closest('[data-close]')){closeCase();return}var f=e.target.closest('.gal figure, .w-items figure');if(f){var lb=document.getElementById('lb');lb.querySelector('img').src=f.dataset.src||f.querySelector('img').src;lb.style.display='flex';return}
+ if(e.target.closest('#lb'))document.getElementById('lb').style.display='none'});
+addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').style.display='none';closeCase()}});
+// start film when video can play (fallback to finale if autoplay blocked)
+var started=false;function go(){if(started)return;started=true;film()}
+va.addEventListener('canplay',go);setTimeout(go,1500);
+va.addEventListener('error',finale);
+</script>
+<!--EDITIONS:START-->
+<style>
+#csm-editions{background:#0f0f10;color:#e9e7e2;padding:46px 24px 36px;font-family:Pretendard,system-ui,-apple-system,sans-serif;border-top:1px solid #232326;position:relative;z-index:5;word-break:keep-all;text-align:left}
+#csm-editions *{box-sizing:border-box}
+#csm-editions .w{max-width:1120px;margin:0 auto}
+#csm-editions .h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#csm-editions small{display:block;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.3em;color:#8a8883}
+#csm-editions h3{font:800 22px/1.3 Pretendard,system-ui,sans-serif;letter-spacing:-.02em;margin:8px 0 0;color:#fff}
+#csm-editions .pdf{font:700 13px Pretendard,system-ui,sans-serif;color:#111;background:#e9e7e2;padding:10px 16px;border-radius:22px;text-decoration:none}
+#csm-editions .g{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+#csm-editions a.c{display:block;text-decoration:none;color:#e9e7e2;border:1px solid #2c2c30;border-radius:12px;padding:16px 16px 14px;transition:transform .25s,border-color .25s;background:#151517}
+#csm-editions a.c:hover{border-color:#e9e7e2;transform:translateY(-3px)}
+#csm-editions a.c b{display:block;font:700 12px 'JetBrains Mono',ui-monospace,monospace;color:#9a988f;letter-spacing:.12em}
+#csm-editions a.c span{display:block;font:800 16px/1.3 Pretendard,system-ui,sans-serif;margin-top:6px;color:inherit}
+#csm-editions a.c i{display:block;font-style:normal;font-size:12px;color:#8a8883;margin-top:4px;line-height:1.45}
+#csm-editions a.c.on{background:#e9e7e2;color:#111;border-color:#e9e7e2}
+#csm-editions a.c.on b,#csm-editions a.c.on i{color:#555}
+#csm-editions .f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:12px;color:#77756f}
+@media(max-width:1100px){#csm-editions .g{grid-template-columns:repeat(3,1fr)}}@media(max-width:860px){#csm-editions .g{grid-template-columns:1fr 1fr}#csm-editions h3{font-size:18px}}
+</style>
+<footer id="csm-editions"><div class="w">
+<div class="h"><div><small>ALL EDITIONS · 최성민 상품기획 포트폴리오</small><h3>같은 이력, 여섯 가지 방식으로 보기</h3></div><a class="pdf" href="https://csm-sm.github.io/portfolio/choi_sungmin_portfolio_2026.pdf" target="_blank">포트폴리오 PDF ↗</a></div>
+<div class="g">
+<a class="c" data-v="1" href="https://csm-sm.github.io/portfolio/"><b>v1</b><span>쇼룸</span><i>매장 쇼룸처럼 진열한 상품과 케이스</i></a>
+<a class="c" data-v="2" href="https://csm-sm.github.io/portfolio/v2/"><b>v2</b><span>트랜스포머</span><i>로봇 부품 9곳에 숨은 프로젝트</i></a>
+<a class="c" data-v="3" href="https://csm-sm.github.io/portfolio/v3/"><b>v3</b><span>퍼즐</span><i>브랜드 조각을 맞추면 이력 공개</i></a>
+<a class="c" data-v="4" href="https://csm-sm.github.io/portfolio/v4/"><b>v4</b><span>기프트 박스</span><i>선물상자를 열면 만든 상품이 등장</i></a>
+<a class="c" data-v="5" href="https://csm-sm.github.io/portfolio/v5/"><b>v5</b><span>에볼루션</span><i>사람이 진화하듯 상품도 진화</i></a>
+<a class="c" data-v="6" href="https://csm-sm.github.io/portfolio/v6/"><b>v6</b><span>로드스터 360°</span><i>바퀴 4개에 담은 브랜드 이력</i></a>
+</div>
+<div class="f"><span>smsmart91@gmail.com · 010-5590-8597</span><span>© 2026 CHOI SUNGMIN</span></div>
+</div></footer>
+<script>(function(){var m=location.pathname.match(/\/v(\d)\//),v=m?m[1]:'1',a=document.querySelector('#csm-editions a.c[data-v="'+v+'"]');if(a){a.classList.add('on');a.querySelector('i').textContent='지금 보고 있는 버전'}})();</script>
+<!--EDITIONS:END-->
+</body>
+</html>
